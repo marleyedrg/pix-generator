@@ -11,8 +11,8 @@ const copyFeedback = document.getElementById("copy-feedback");
 let payload = "";
 
 const indexPagePath = window.location.pathname.includes("/frontend/")
-  ? "./index.html"
-  : "../index.html";
+  ? "../index.html"
+  : "./index.html";
 
 try {
   const result = JSON.parse(sessionStorage.getItem(RESULT_KEY) || "null");
@@ -66,3 +66,20 @@ copyBtn.addEventListener("click", async () => {
     copyFeedback.hidden = false;
   }
 });
+
+if ("serviceWorker" in navigator) {
+  const serviceWorkerUrl = window.location.pathname.includes("/frontend/")
+    ? "../../service-worker.js"
+    : "../service-worker.js";
+
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register(serviceWorkerUrl)
+      .then(() => {
+        console.log("Service Worker registrado com sucesso.");
+      })
+      .catch((error) => {
+        console.warn("Falha ao registrar o Service Worker:", error);
+      });
+  });
+}

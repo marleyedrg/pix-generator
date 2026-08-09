@@ -201,3 +201,20 @@ document.getElementById("amount").addEventListener("blur", (event) => {
     /* keep raw value for user correction */
   }
 });
+
+if ("serviceWorker" in navigator) {
+  const serviceWorkerUrl = window.location.pathname.includes("/frontend/")
+    ? "../../service-worker.js"
+    : "./service-worker.js";
+
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register(serviceWorkerUrl)
+      .then(() => {
+        console.log("Service Worker registrado com sucesso.");
+      })
+      .catch((error) => {
+        console.warn("Falha ao registrar o Service Worker:", error);
+      });
+  });
+}
