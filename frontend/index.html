@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerador de PIX</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="page page--narrow">
+    <header class="page__header header">
+      <div class="brand">
+        </div>
+        <div class="brand__text">
+          <h1 class="brand__title">Gerador de PIX</h1>
+          <p class="brand__subtitle">Preencha os dados e gere o QR Code</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="content card">
+      <h2>Dados do pagamento</h2>
+      <form id="pix-form" novalidate>
+        <div class="field">
+          <label for="key">Chave PIX <span class="required">*</span></label>
+          <input type="text" id="key" name="key" placeholder="CPF, e-mail, telefone ou chave aleatória" required autocomplete="off">
+          <span class="field__hint">Chave que receberá o pagamento</span>
+        </div>
+
+        <div class="field">
+          <label for="amount">Valor (R$) <span class="required">*</span></label>
+          <input type="text" id="amount" name="amount" placeholder="0,00" inputmode="decimal" required>
+          <div class="recent-amounts" id="recent-amounts" hidden>
+            <span class="recent-amounts__label">Valores recentes:</span>
+            <div class="recent-amounts__list" id="recent-amounts-list"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="description">Descrição</label>
+          <input type="text" id="description" name="description" placeholder="Descrição do pagamento (opcional)" maxlength="72">
+          <span class="field__hint">Máx. 72 caracteres</span>
+        </div>
+
+        <div class="field" >
+          <label for="reference">Referência</label>
+          <input type="text" id="reference" name="reference" placeholder="Ex: Pedido123" maxlength="25" pattern="[A-Za-z0-9]*">
+          <span class="field__hint">Opcional. Apenas letras e números, máx. 25 caracteres</span>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn btn--primary">Gerar PIX</button>
+          <button type="reset" class="btn btn--secondary">Limpar</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/pix.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
