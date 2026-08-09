@@ -166,7 +166,11 @@ form.addEventListener("submit", (event) => {
       })
     );
 
-    window.location.href = "result.html";
+    const resultPagePath = window.location.pathname.includes("/frontend/")
+      ? "./result.html"
+      : "./frontend/result.html";
+
+    window.location.href = resultPagePath;
   } catch (error) {
     if (error.message.includes("Referência")) {
       showError(document.getElementById("reference"), error.message);

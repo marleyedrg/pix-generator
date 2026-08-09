@@ -10,11 +10,15 @@ const copyFeedback = document.getElementById("copy-feedback");
 
 let payload = "";
 
+const indexPagePath = window.location.pathname.includes("/frontend/")
+  ? "./index.html"
+  : "../index.html";
+
 try {
   const result = JSON.parse(sessionStorage.getItem(RESULT_KEY) || "null");
 
   if (!result || !result.payload || !result.amount) {
-    window.location.href = "index.html";
+    window.location.href = indexPagePath;
   } else {
     payload = result.payload;
     amountEl.textContent = `R$ ${result.amount}`;
@@ -43,7 +47,7 @@ try {
     });
   }
 } catch {
-  window.location.href = "index.html";
+  window.location.href = indexPagePath;
 }
 
 copyBtn.addEventListener("click", async () => {
