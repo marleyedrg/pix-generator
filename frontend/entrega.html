@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#061b3f">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <title>Registrar entrega</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <main class="page page--narrow">
+    <header class="page__header header">
+      <div class="brand">
+        <div class="brand__text">
+          <h1 class="brand__title">Registrar entrega</h1>
+          <p class="brand__subtitle">Preencha, grave e envie no WhatsApp</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="status-gravacao" id="status" data-estado="gravando" role="status" aria-live="polite" hidden>
+      <span class="status-gravacao__ponto" aria-hidden="true"></span>
+      <span class="status-gravacao__texto" id="status-texto">Gravando</span>
+      <span class="status-gravacao__tempo" id="status-tempo">00:00</span>
+      <span class="status-gravacao__tamanho" id="status-tamanho"></span>
+    </div>
+
+    <section class="card card--aviso" id="recuperar" hidden>
+      <h2>Entrega não enviada</h2>
+      <p class="field__hint" id="recuperar-texto"></p>
+      <div class="actions">
+        <button type="button" class="btn btn--primary" id="btn-recuperar">Recuperar</button>
+        <button type="button" class="btn btn--secondary" id="btn-descartar">Descartar</button>
+      </div>
+    </section>
+
+    <section class="card" id="secao-form">
+      <h2>Dados da entrega</h2>
+      <form id="entrega-form" novalidate autocomplete="off">
+        <fieldset class="campos" id="campos">
+          <div class="field-row">
+            <div class="field">
+              <label for="produto">Produto <span class="required">*</span></label>
+              <input type="text" id="produto" name="produto" placeholder="Nome do produto">
+            </div>
+
+            <div class="field">
+              <label for="quantidade">Quantidade <span class="required">*</span></label>
+              <input type="text" id="quantidade" name="quantidade" placeholder="Ex: 2 unidades">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="cliente">Cliente <span class="required">*</span></label>
+            <input type="text" id="cliente" name="cliente" placeholder="Nome de quem comprou">
+          </div>
+
+          <div class="field">
+            <label for="recebedor">Quem está recebendo <span class="required">*</span></label>
+            <input type="text" id="recebedor" name="recebedor" placeholder="Nome de quem pegou a entrega">
+          </div>
+
+          <div class="field">
+            <span class="label">Localização atual</span>
+            <div class="gps">
+              <p class="gps__status" id="gps-status">Buscando localização…</p>
+              <a class="gps__link" id="gps-link" target="_blank" rel="noopener" hidden></a>
+              <button type="button" class="btn btn--secondary btn--pequeno" id="btn-gps">Atualizar</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="endereco">Endereço</label>
+            <input type="text" id="endereco" name="endereco" placeholder="Opcional">
+            <span class="field__hint">Útil se o GPS falhar ou estiver impreciso</span>
+          </div>
+        </fieldset>
+
+        <p class="aviso" id="aviso" role="alert" hidden></p>
+
+        <div class="actions" id="acoes-inicio">
+          <button type="submit" class="btn btn--primary btn--largo" id="btn-iniciar">Iniciar gravação</button>
+          <a href="../index.html" class="btn btn--secondary">Voltar</a>
+        </div>
+
+        <div class="actions actions--coluna" id="acoes-gravando" hidden>
+          <button type="button" class="btn btn--primary btn--largo" id="btn-finalizar">Finalizar entrega</button>
+          <button type="button" class="btn btn--perigo" id="btn-cancelar">Cancelar gravação</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card card--result" id="secao-resultado" hidden>
+      <h2>Entrega registrada</h2>
+      <p class="aviso" id="aviso-resultado" hidden></p>
+
+      <video class="video-final" id="video-final" controls playsinline></video>
+
+      <div class="field">
+        <label for="texto-final">Texto para o WhatsApp</label>
+        <textarea id="texto-final" rows="10" readonly></textarea>
+      </div>
+
+      <div class="actions actions--coluna">
+        <button type="button" class="btn btn--primary" id="btn-compartilhar">Enviar no WhatsApp</button>
+        <button type="button" class="btn btn--secondary" id="btn-baixar">Baixar vídeo</button>
+        <button type="button" class="btn btn--secondary" id="btn-copiar">Copiar texto</button>
+        <button type="button" class="btn btn--perigo" id="btn-nova">Nova entrega</button>
+      </div>
+
+      <p class="copy-feedback" id="feedback" role="status" hidden></p>
+    </section>
+  </main>
+
+  <script src="./js/gravador.js"></script>
+  <script src="./js/entrega.js"></script>
+</body>
+</html>

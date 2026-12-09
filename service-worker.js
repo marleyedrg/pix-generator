@@ -1,4 +1,4 @@
-const CACHE_NAME = "pix-generator-pwa-v2";
+const CACHE_NAME = "pix-generator-pwa-v3";
 
 const ASSETS_TO_CACHE = [
   "./",
@@ -9,6 +9,9 @@ const ASSETS_TO_CACHE = [
   "./frontend/js/qrcode.min.js",
   "./frontend/js/result.js",
   "./frontend/result.html",
+  "./frontend/entrega.html",
+  "./frontend/js/entrega.js",
+  "./frontend/js/gravador.js",
   "./manifest.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png"
@@ -45,7 +48,8 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const request = event.request;
 
-  if (request.method !== "GET") {
+  // Só arquivos do próprio app passam pelo cache (nada do Google Maps, nada de vídeo).
+  if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) {
     return;
   }
 
