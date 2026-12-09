@@ -244,17 +244,46 @@
 
   /* ---------- GPS ---------- */
 
+  const PRECISAO_BOA = 20;
+  const PRECISAO_ACEITAVEL = 50;
+  const LEITURA_VELHA_MS = 3 * 60 * 1000;
+
+  function qualidadeGps(precisao) {
+    if (precisao <= PRECISAO_BOA) return "boa";
+    if (precisao <= PRECISAO_ACEITAVEL) return "media";
+    return "fraca";
+  }
+
   function mostrarGps() {
+    const caixa = $("gps");
+    const dica = $("gps-dica");
+
     if (!melhorPosicao) {
       gpsLink.hidden = true;
+      dica.hidden = true;
+      caixa.dataset.qualidade = "buscando";
       return;
     }
 
-    gpsStatus.textContent = `${coordenadas(melhorPosicao)} · precisão ±${melhorPosicao.precisao} m`;
+    const qualidade = qualidadeGps(melhorPosicao.precisao);
+    const rotulos = { boa: "boa", media: "razoável", fraca: "fraca" };
+
+    caixa.dataset.qualidade = qualidade;
+    gpsStatus.textContent = `${coordenadas(melhorPosicao)} · ±${melhorPosicao.precisao} m (precisão ${rotulos[qualidade]})`;
     gpsStatus.classList.remove("aviso--erro");
     gpsLink.href = linkMaps(melhorPosicao);
     gpsLink.textContent = "Ver no Google Maps";
     gpsLink.hidden = false;
+
+    if (qualidade === "boa") {
+      dica.hidden = true;
+    } else {
+      dica.textContent =
+        qualidade === "fraca"
+          ? "Ainda impreciso: o celular deve estar usando Wi-Fi ou antena, não o GPS. Fique num lugar aberto por alguns segundos e confira se a \"Precisão da localização do Google\" está ligada nas configurações de localização do Android."
+          : "Melhorando… espere alguns segundos em lugar aberto.";
+      dica.hidden = false;
+    }
   }
 
   function aoReceberPosicao(posicao) {
@@ -265,8 +294,13 @@
       em: posicao.timestamp,
     };
 
-    // Fica com a leitura mais precisa, mas troca se a guardada tiver mais de 1 minuto.
-    const guardadaVelha = melhorPosicao && nova.em - melhorPosicao.em > 60000;
+    // Guarda sempre a leitura mais precisa. Uma leitura pior só substitui
+    // se a guardada for de mais de 3 minutos atrás (você pode ter se mudado)
+    // e a nova ainda for aceitável.
+    const guardadaVelha =
+      melhorPosicao &&
+      nova.em - melhorPosicao.em > LEITURA_VELHA_MS &&
+      nova.precisao <= PRECISAO_ACEITAVEL;
 
     if (!melhorPosicao || nova.precisao <= melhorPosicao.precisao || guardadaVelha) {
       melhorPosicao = nova;
@@ -310,7 +344,7 @@
     watchId = navigator.geolocation.watchPosition(aoReceberPosicao, aoErroGps, {
       enableHighAccuracy: true,
       maximumAge: 0,
-      timeout: 30000,
+      timeout: 60000,
     });
   }
 

@@ -641,3 +641,21 @@ a.btn {
   font-size: 0.85rem;
   resize: vertical;
 }
+
+.gps[data-qualidade="boa"] {
+  border-color: #4caf50;
+}
+
+.gps[data-qualidade="media"] {
+  border-color: var(--color-primary);
+}
+
+.gps[data-qualidade="fraca"] {
+  border-color: var(--color-error);
+}
+
+.gps__dica {
+  flex: 1 1 100%;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}

@@ -64,20 +64,22 @@
           </div>
 
           <div class="field">
-            <span class="label">Localização atual</span>
-            <div class="gps">
-              <p class="gps__status" id="gps-status">Buscando localização…</p>
-              <a class="gps__link" id="gps-link" target="_blank" rel="noopener" hidden></a>
-              <button type="button" class="btn btn--secondary btn--pequeno" id="btn-gps">Atualizar</button>
-            </div>
-          </div>
-
-          <div class="field">
             <label for="endereco">Endereço</label>
             <input type="text" id="endereco" name="endereco" placeholder="Opcional">
             <span class="field__hint">Útil se o GPS falhar ou estiver impreciso</span>
           </div>
         </fieldset>
+
+        <!-- Fora do fieldset para continuar ativo durante a gravação -->
+        <div class="field">
+          <span class="label">Localização atual</span>
+          <div class="gps" id="gps" data-qualidade="buscando">
+            <p class="gps__status" id="gps-status">Buscando localização…</p>
+            <p class="gps__dica" id="gps-dica" hidden></p>
+            <a class="gps__link" id="gps-link" target="_blank" rel="noopener" hidden></a>
+            <button type="button" class="btn btn--secondary btn--pequeno" id="btn-gps">Atualizar</button>
+          </div>
+        </div>
 
         <p class="aviso" id="aviso" role="alert" hidden></p>
 
