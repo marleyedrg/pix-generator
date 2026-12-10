@@ -126,7 +126,7 @@
     const linhas = [];
 
     if (d.recebedor) {
-      linhas.push(d.recebedor);
+      linhas.push(`Quem vai receber: ${d.recebedor}`);
     }
 
     if (s.incluirHorario) {
