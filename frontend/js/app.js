@@ -35,7 +35,7 @@ function detectCurrentState() {
             return;
           }
           const data = await response.json();
-          const state = data.principalSubdivision || data.city || data.locality || "";
+          const state = data.city || data.locality || data.principalSubdivision || "";
           if (state) {
             detectedState = state;
             sessionStorage.setItem(STATE_CACHE_KEY, state);
