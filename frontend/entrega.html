@@ -35,39 +35,69 @@
       <p class="aviso" id="aviso-inicio" role="alert" hidden></p>
     </section>
 
-    <section class="card" id="secao-form" hidden>
-      <h2>Dados da entrega</h2>
+    <section class="card card--entrega" id="secao-form" hidden>
+      <div class="card__head">
+        <h2>Dados da entrega</h2>
+        <p class="card__subtitle">Informe quem recebeu e escolha o que incluir na mensagem.</p>
+      </div>
+
       <form id="entrega-form" novalidate autocomplete="off">
         <div class="field">
-          <label for="hora-inicio">Hora de início</label>
-          <input type="text" id="hora-inicio" name="horaInicio" readonly>
-          <label class="gps-toggle" for="incluir-horario">
-            <input type="checkbox" id="incluir-horario" name="incluirHorario">
-            <span>Incluir horário na mensagem</span>
-          </label>
-        </div>
-
-        <div class="field">
           <label for="recebedor">Quem está recebendo <span class="required">*</span></label>
-          <input type="text" id="recebedor" name="recebedor" placeholder="Nome de quem pegou a entrega" required>
+          <input
+            type="text"
+            id="recebedor"
+            name="recebedor"
+            placeholder="Nome completo de quem recebeu"
+            autocapitalize="words"
+            enterkeyhint="done"
+            required
+          >
         </div>
 
-        <div class="field">
-          <label class="gps-toggle" for="incluir-gps">
-            <input type="checkbox" id="incluir-gps" name="incluirGps">
-            <span>Incluir localização atual</span>
-          </label>
-          <div class="gps" id="gps" data-qualidade="buscando" hidden>
-            <p class="gps__status" id="gps-status">Buscando localização…</p>
-            <p class="gps__dica" id="gps-dica" hidden></p>
-            <a class="gps__link" id="gps-link" target="_blank" rel="noopener" hidden></a>
-            <button type="button" class="btn btn--secondary btn--pequeno" id="btn-gps">Atualizar</button>
+        <div class="opcoes-grupo">
+          <span class="opcoes-grupo__titulo">Opções da mensagem</span>
+
+          <div class="opcao-card">
+            <label class="switch-row" for="incluir-horario">
+              <span class="switch-row__texto">
+                <span class="switch-row__titulo">Incluir horário</span>
+                <input
+                  type="text"
+                  id="hora-inicio"
+                  name="horaInicio"
+                  class="hora-inline"
+                  aria-label="Hora de início"
+                  readonly
+                >
+              </span>
+              <input type="checkbox" id="incluir-horario" name="incluirHorario" class="switch-input">
+              <span class="switch-track" aria-hidden="true"></span>
+            </label>
+          </div>
+
+          <div class="opcao-card">
+            <label class="switch-row" for="incluir-gps">
+              <span class="switch-row__texto">
+                <span class="switch-row__titulo">Incluir localização atual</span>
+                <span class="switch-row__desc">Adiciona link do Google Maps e coordenadas</span>
+              </span>
+              <input type="checkbox" id="incluir-gps" name="incluirGps" class="switch-input">
+              <span class="switch-track" aria-hidden="true"></span>
+            </label>
+
+            <div class="gps" id="gps" data-qualidade="buscando" hidden>
+              <p class="gps__status" id="gps-status">Buscando localização…</p>
+              <p class="gps__dica" id="gps-dica" hidden></p>
+              <a class="gps__link" id="gps-link" target="_blank" rel="noopener" hidden></a>
+              <button type="button" class="btn btn--secondary btn--pequeno" id="btn-gps">Atualizar</button>
+            </div>
           </div>
         </div>
 
         <p class="aviso" id="aviso" role="alert" hidden></p>
 
-        <div class="actions actions--coluna" id="acoes-gravando">
+        <div class="actions actions--coluna actions--entrega" id="acoes-gravando">
           <button type="submit" class="btn btn--primary btn--largo" id="btn-finalizar">Finalizar gravação</button>
           <button type="button" class="btn btn--perigo" id="btn-cancelar">Cancelar gravação</button>
         </div>
