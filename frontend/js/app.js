@@ -7,7 +7,12 @@ const STATE_CACHE_KEY = "pix-generator-state";
 const SAVED_FIELDS = ["key"];
 const MAX_RECENT_AMOUNTS = 8;
 
-let detectedState = sessionStorage.getItem(STATE_CACHE_KEY) || "";
+let detectedState = "";
+try {
+  detectedState = sessionStorage.getItem(STATE_CACHE_KEY) || "";
+} catch {
+  /* ignore blocked storage */
+}
 let statePromise = null;
 
 function detectCurrentState() {
@@ -38,7 +43,11 @@ function detectCurrentState() {
           const state = data.city || data.locality || data.principalSubdivision || "";
           if (state) {
             detectedState = state;
-            sessionStorage.setItem(STATE_CACHE_KEY, state);
+            try {
+              sessionStorage.setItem(STATE_CACHE_KEY, state);
+            } catch {
+              /* ignore blocked storage */
+            }
           }
           resolve(detectedState);
         } catch {
