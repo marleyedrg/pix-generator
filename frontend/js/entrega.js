@@ -1,5 +1,13 @@
-// Página "Registrar entrega": iniciar gravação -> formulário -> vídeo + texto para o WhatsApp.
+// Página "Registrar entrega": orquestra gravação, formulário e recuperação.
 (function () {
+  const {
+    formatarTempo,
+    formatarTamanho,
+    formatarIsoComFuso,
+    formatarDataHoraExata,
+    mensagemErroCamera,
+  } = window.EntregaFormatacao;
+
   const RASCUNHO_KEY = "entrega-rascunho-v2";
   const CAMPOS = ["recebedor"];
   const OBRIGATORIOS = {
@@ -12,7 +20,6 @@
   const avisoInicio = $("aviso-inicio");
   const aviso = $("aviso");
   const btnIniciar = $("btn-iniciar");
-  const btnFinalizar = $("btn-finalizar");
   const btnCancelar = $("btn-cancelar");
   const secaoInicio = $("secao-inicio");
   const secaoForm = $("secao-form");
@@ -23,160 +30,26 @@
   const statusTamanho = $("status-tamanho");
   const horaInicioInput = $("hora-inicio");
   const incluirHorario = $("incluir-horario");
-  const resumoInicioInput = $("resumo-inicio");
-  const resumoFimInput = $("resumo-fim");
-  const incluirGps = $("incluir-gps");
-  const caixaGps = $("gps");
-  const gpsStatus = $("gps-status");
-  const gpsLink = $("gps-link");
   const secaoResultado = $("secao-resultado");
-  const avisoResultado = $("aviso-resultado");
-  const videoFinal = $("video-final");
-  const textoFinal = $("texto-final");
-  const feedback = $("feedback");
   const cardRecuperar = $("recuperar");
   const recuperarTexto = $("recuperar-texto");
 
   let gravador = null;
   let sessao = null;
   let finalizando = false;
-  let melhorPosicao = null;
-  let watchId = null;
   let tempoGravadoMs = 0;
   let inicioTrecho = null;
   let pausas = 0;
   let relogio = null;
   let wakeLock = null;
-  let resultado = null;
   let pendente = null;
 
-  /* ---------- formatação ---------- */
-
-  const doisDigitos = (n) => String(n).padStart(2, "0");
-
-  function formatarTempo(ms) {
-    const total = Math.floor(ms / 1000);
-    const minutos = Math.floor(total / 60);
-    return `${doisDigitos(minutos)}:${doisDigitos(total % 60)}`;
-  }
-
-  function formatarTamanho(bytes) {
-    return bytes < 1024 * 1024
-      ? `${Math.round(bytes / 1024)} KB`
-      : `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-  }
-
-  function formatarFuso(data) {
-    const offsetMin = -data.getTimezoneOffset();
-    const sinal = offsetMin >= 0 ? "+" : "-";
-    const absMin = Math.abs(offsetMin);
-    const horas = doisDigitos(Math.floor(absMin / 60));
-    const minutos = doisDigitos(absMin % 60);
-    return `${sinal}${horas}:${minutos}`;
-  }
-
-  function formatarIsoComFuso(data) {
-    return (
-      `${data.getFullYear()}-${doisDigitos(data.getMonth() + 1)}-${doisDigitos(data.getDate())}` +
-      `T${doisDigitos(data.getHours())}:${doisDigitos(data.getMinutes())}:${doisDigitos(data.getSeconds())}` +
-      formatarFuso(data)
-    );
-  }
-
-  function formatarDataHoraExata(valor) {
-    if (!valor) {
-      return "";
-    }
-    const data = valor instanceof Date ? valor : new Date(valor);
-    return (
-      `${doisDigitos(data.getDate())}/${doisDigitos(data.getMonth() + 1)}/${data.getFullYear()} ` +
-      `${doisDigitos(data.getHours())}:${doisDigitos(data.getMinutes())}:${doisDigitos(data.getSeconds())} ` +
-      `(UTC${formatarFuso(data)})`
-    );
-  }
-
-  function coordenadas(posicao) {
-    return `${posicao.lat.toFixed(6)}, ${posicao.lng.toFixed(6)}`;
-  }
-
-  function linkMaps(posicao) {
-    return `https://maps.google.com/?q=${posicao.lat.toFixed(6)},${posicao.lng.toFixed(6)}`;
-  }
-
-  function slug(texto) {
-    return (texto || "entrega")
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "")
-      .slice(0, 30) || "entrega";
-  }
-
-  function nomeArquivo(s) {
-    const d = new Date(s.finalizadoEm || s.iniciadoEm);
-    const data = `${d.getFullYear()}${doisDigitos(d.getMonth() + 1)}${doisDigitos(d.getDate())}`;
-    const hora = `${doisDigitos(d.getHours())}${doisDigitos(d.getMinutes())}${doisDigitos(d.getSeconds())}`;
-    const base = (s.dados && s.dados.recebedor) || "entrega";
-    return `entrega-${data}-${hora}-${slug(base)}.mp4`;
-  }
-
-  function montarTexto(s) {
-    const d = s.dados || {};
-    const linhas = [];
-
-    if (d.recebedor) {
-      linhas.push(`Quem vai receber: ${d.recebedor}`);
-    }
-
-    if (s.incluirHorario) {
-      linhas.push(formatarDataHoraExata(s.iniciadoEm));
-      linhas.push(formatarDataHoraExata(s.finalizadoEm || s.iniciadoEm));
-    }
-
-    if (s.posicao) {
-      linhas.push(linkMaps(s.posicao));
-      linhas.push(`${coordenadas(s.posicao)} (±${s.posicao.precisao} m)`);
-    } else if (s.incluirGps) {
-      linhas.push("GPS indisponível");
-    }
-
-    return linhas.join("\n");
-  }
-
-  /* ---------- mensagens ---------- */
+  /* ---------- mensagens e confirmação ---------- */
 
   function mostrarAviso(elemento, texto, erro = false) {
     elemento.textContent = texto;
     elemento.classList.toggle("aviso--erro", erro);
     elemento.hidden = !texto;
-  }
-
-  function mostrarFeedback(texto, erro = false) {
-    feedback.textContent = texto;
-    feedback.classList.toggle("aviso--erro", erro);
-    feedback.hidden = false;
-    clearTimeout(feedback._timer);
-    feedback._timer = setTimeout(() => {
-      feedback.hidden = true;
-    }, 6000);
-  }
-
-  function mensagemErroCamera(erro) {
-    switch (erro && erro.name) {
-      case "SemMp4Error":
-        return "Este celular não grava .mp4 pelo navegador, e o WhatsApp não aceitaria o vídeo. Atualize o Chrome e tente de novo.";
-      case "NotAllowedError":
-      case "SecurityError":
-        return "Permissão de câmera ou microfone negada. Toque no cadeado da barra de endereço, libere câmera e microfone e tente de novo.";
-      case "NotReadableError":
-        return "A câmera está sendo usada por outro app. Feche esse app e tente de novo.";
-      case "NotFoundError":
-      case "OverconstrainedError":
-        return "Não encontrei câmera ou microfone neste aparelho.";
-      default:
-        return `Não consegui abrir a câmera (${(erro && erro.message) || "erro desconhecido"}).`;
-    }
   }
 
   // Botões destrutivos pedem um segundo toque em até 3 segundos.
@@ -201,6 +74,37 @@
       }, 3000);
     });
   }
+
+  /* ---------- módulos ---------- */
+
+  const gps = window.EntregaGps.criarGps({
+    incluirEl: $("incluir-gps"),
+    caixaEl: $("gps"),
+    statusEl: $("gps-status"),
+    dicaEl: $("gps-dica"),
+    linkEl: $("gps-link"),
+    btnAtualizarEl: $("btn-gps"),
+    aoMudar: ({ ativo, posicao }) => {
+      if (sessao && gravador) {
+        sessao.incluirGps = ativo;
+        sessao.posicao = posicao;
+        persistirSessao();
+      }
+    },
+  });
+
+  const resultadoView = window.EntregaResultado.criarResultado({
+    avisoEl: $("aviso-resultado"),
+    resumoInicioEl: $("resumo-inicio"),
+    resumoFimEl: $("resumo-fim"),
+    videoEl: $("video-final"),
+    textoEl: $("texto-final"),
+    feedbackEl: $("feedback"),
+    btnCompartilharEl: $("btn-compartilhar"),
+    btnBaixarEl: $("btn-baixar"),
+    btnCopiarEl: $("btn-copiar"),
+    mostrarAviso,
+  });
 
   /* ---------- formulário e rascunho ---------- */
 
@@ -239,9 +143,7 @@
 
     Object.entries(OBRIGATORIOS).forEach(([campo, mensagem]) => {
       const input = form.elements[campo];
-      const valor = input.value.trim();
-
-      if (!valor) {
+      if (!input.value.trim()) {
         adicionarErro(input, mensagem);
         primeiroInvalido = primeiroInvalido || input;
       }
@@ -263,142 +165,9 @@
     }
   });
 
-  /* ---------- GPS ---------- */
-
-  const PRECISAO_BOA = 20;
-  const PRECISAO_ACEITAVEL = 50;
-  const LEITURA_VELHA_MS = 3 * 60 * 1000;
-
-  function qualidadeGps(precisao) {
-    if (precisao <= PRECISAO_BOA) return "boa";
-    if (precisao <= PRECISAO_ACEITAVEL) return "media";
-    return "fraca";
-  }
-
-  function mostrarGps() {
-    const caixa = $("gps");
-    const dica = $("gps-dica");
-
-    if (!melhorPosicao) {
-      gpsLink.hidden = true;
-      dica.hidden = true;
-      caixa.dataset.qualidade = "buscando";
-      return;
-    }
-
-    const qualidade = qualidadeGps(melhorPosicao.precisao);
-    const rotulos = { boa: "boa", media: "razoável", fraca: "fraca" };
-
-    caixa.dataset.qualidade = qualidade;
-    gpsStatus.textContent = `${coordenadas(melhorPosicao)} · ±${melhorPosicao.precisao} m (precisão ${rotulos[qualidade]})`;
-    gpsStatus.classList.remove("aviso--erro");
-    gpsLink.href = linkMaps(melhorPosicao);
-    gpsLink.textContent = "Ver no Google Maps";
-    gpsLink.hidden = false;
-
-    if (qualidade === "boa") {
-      dica.hidden = true;
-    } else {
-      dica.textContent =
-        qualidade === "fraca"
-          ? "Ainda impreciso: o celular deve estar usando Wi-Fi ou antena, não o GPS. Fique num lugar aberto por alguns segundos e confira se a \"Precisão da localização do Google\" está ligada nas configurações de localização do Android."
-          : "Melhorando… espere alguns segundos em lugar aberto.";
-      dica.hidden = false;
-    }
-  }
-
-  function aoReceberPosicao(posicao) {
-    const nova = {
-      lat: posicao.coords.latitude,
-      lng: posicao.coords.longitude,
-      precisao: Math.round(posicao.coords.accuracy),
-      em: posicao.timestamp,
-    };
-
-    const guardadaVelha =
-      melhorPosicao &&
-      nova.em - melhorPosicao.em > LEITURA_VELHA_MS &&
-      nova.precisao <= PRECISAO_ACEITAVEL;
-
-    if (!melhorPosicao || nova.precisao <= melhorPosicao.precisao || guardadaVelha) {
-      melhorPosicao = nova;
-      mostrarGps();
-
-      if (sessao && gravador) {
-        sessao.posicao = melhorPosicao;
-        persistirSessao();
-      }
-    }
-  }
-
-  function aoErroGps(erro) {
-    if (melhorPosicao) {
-      return;
-    }
-
-    const mensagens = {
-      1: "Permissão de localização negada. Libere no cadeado da barra de endereço e toque em Atualizar.",
-      3: "O GPS está demorando. Toque em Atualizar.",
-    };
-
-    gpsStatus.textContent =
-      mensagens[erro.code] || "Não consegui obter a localização. Toque em Atualizar.";
-    gpsStatus.classList.add("aviso--erro");
-  }
-
-  function iniciarGps() {
-    if (!("geolocation" in navigator)) {
-      gpsStatus.textContent = "Este navegador não tem GPS.";
-      gpsStatus.classList.add("aviso--erro");
-      return;
-    }
-
-    pararGps();
-    melhorPosicao = null;
-    mostrarGps();
-    gpsStatus.textContent = "Buscando localização…";
-    gpsStatus.classList.remove("aviso--erro");
-
-    watchId = navigator.geolocation.watchPosition(aoReceberPosicao, aoErroGps, {
-      enableHighAccuracy: true,
-      maximumAge: 0,
-      timeout: 60000,
-    });
-  }
-
-  function pararGps() {
-    if (watchId !== null) {
-      navigator.geolocation.clearWatch(watchId);
-      watchId = null;
-    }
-  }
-
-  $("btn-gps").addEventListener("click", iniciarGps);
-
   incluirHorario.addEventListener("change", () => {
     if (sessao && gravador) {
       sessao.incluirHorario = incluirHorario.checked;
-      persistirSessao();
-    }
-  });
-
-  incluirGps.addEventListener("change", () => {
-    const ativo = incluirGps.checked;
-    caixaGps.hidden = !ativo;
-
-    if (ativo) {
-      iniciarGps();
-    } else {
-      pararGps();
-      melhorPosicao = null;
-      mostrarGps();
-    }
-
-    if (sessao && gravador) {
-      sessao.incluirGps = ativo;
-      if (!ativo) {
-        sessao.posicao = null;
-      }
       persistirSessao();
     }
   });
@@ -466,6 +235,16 @@
     cardRecuperar.hidden = true;
   }
 
+  function mostrarTelaResultado(s, video, motivo) {
+    gps.parar();
+    resultadoView.mostrar(s, video, motivo);
+    secaoInicio.hidden = true;
+    secaoForm.hidden = true;
+    cardRecuperar.hidden = true;
+    secaoResultado.hidden = false;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   async function iniciarGravacao() {
     if (gravador) {
       return;
@@ -499,10 +278,7 @@
 
     form.reset();
     incluirHorario.checked = false;
-    incluirGps.checked = false;
-    caixaGps.hidden = true;
-    pararGps();
-    melhorPosicao = null;
+    gps.resetar();
     limparErros();
     mostrarAviso(aviso, "");
     horaInicioInput.value = formatarDataHoraExata(agora);
@@ -563,10 +339,7 @@
 
   form.addEventListener("submit", (evento) => {
     evento.preventDefault();
-    if (!gravador || finalizando) {
-      return;
-    }
-    if (!validar()) {
+    if (!gravador || finalizando || !validar()) {
       return;
     }
     finalizar();
@@ -638,7 +411,7 @@
       gravador = null;
       finalizando = false;
       mostrarTelaInicio();
-      mostrarAviso(avisoInicio, "Não consegui montar o vídeo. Recarregue a página e use \"Recuperar\".", true);
+      mostrarAviso(avisoInicio, 'Não consegui montar o vídeo. Recarregue a página e use "Recuperar".', true);
       return;
     }
 
@@ -648,15 +421,15 @@
     sessao.duracaoMs = tempoGravadoMs;
     sessao.pausas = pausas;
     sessao.incluirHorario = incluirHorario.checked;
-    sessao.incluirGps = incluirGps.checked;
-    sessao.posicao = incluirGps.checked ? (melhorPosicao || sessao.posicao) : null;
+    sessao.incluirGps = gps.ativo();
+    sessao.posicao = gps.ativo() ? (gps.obterPosicao() || sessao.posicao) : null;
     sessao.finalizadoEm = fim.getTime();
     sessao.finalizadoEmISO = formatarIsoComFuso(fim);
     await EntregaArmazenamento.salvarSessao(sessao).catch(() => {});
 
     finalizando = false;
     status.hidden = true;
-    mostrarResultado(sessao, video, motivo);
+    mostrarTelaResultado(sessao, video, motivo);
   }
 
   async function cancelar() {
@@ -667,7 +440,7 @@
     finalizando = true;
     clearInterval(relogio);
     liberarWakeLock();
-    pararGps();
+    gps.parar();
 
     const id = sessao.id;
     await gravador.parar().catch(() => {});
@@ -686,112 +459,11 @@
 
   confirmarComDoisToques(btnCancelar, "Toque de novo para descartar", cancelar);
 
-  /* ---------- resultado ---------- */
-
-  function mostrarResultado(s, video, motivo) {
-    pararGps();
-
-    if (resultado && resultado.url) {
-      URL.revokeObjectURL(resultado.url);
-    }
-
-    resultado = {
-      sessaoId: s.id,
-      blob: video,
-      nome: nomeArquivo(s),
-      texto: montarTexto(s),
-      url: URL.createObjectURL(video),
-    };
-
-    resumoInicioInput.value = formatarDataHoraExata(s.iniciadoEm);
-    resumoFimInput.value = formatarDataHoraExata(s.finalizadoEm || s.iniciadoEm);
-    videoFinal.src = resultado.url;
-    textoFinal.value = resultado.texto;
-
-    if (video.size === 0) {
-      mostrarAviso(
-        avisoResultado,
-        "Não há vídeo salvo desta entrega: o Chrome só entrega o .mp4 quando a gravação é finalizada, e ela foi interrompida antes. O texto está pronto para enviar.",
-        true
-      );
-    } else {
-      mostrarAviso(avisoResultado, motivo || "", Boolean(motivo));
-    }
-
-    secaoInicio.hidden = true;
-    secaoForm.hidden = true;
-    cardRecuperar.hidden = true;
-    secaoResultado.hidden = false;
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  async function copiarTexto(texto) {
-    try {
-      await navigator.clipboard.writeText(texto);
-      return true;
-    } catch {
-      textoFinal.select();
-      try {
-        return document.execCommand("copy");
-      } catch {
-        return false;
-      }
-    }
-  }
-
-  function baixarVideo() {
-    const link = document.createElement("a");
-    link.href = resultado.url;
-    link.download = resultado.nome;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-  }
-
-  $("btn-compartilhar").addEventListener("click", async () => {
-    if (!resultado) {
-      return;
-    }
-
-    const copiado = copiarTexto(resultado.texto);
-    const arquivo = new File([resultado.blob], resultado.nome, { type: "video/mp4" });
-
-    if (navigator.canShare && navigator.canShare({ files: [arquivo] })) {
-      try {
-        await navigator.share({ files: [arquivo], text: resultado.texto });
-        await copiado;
-        mostrarFeedback("Texto copiado. Se a mensagem não aparecer no WhatsApp, é só colar na conversa.");
-      } catch (erro) {
-        if (erro.name !== "AbortError") {
-          mostrarFeedback("Não consegui compartilhar. Use \"Baixar vídeo\" e \"Copiar texto\".", true);
-        }
-      }
-      return;
-    }
-
-    baixarVideo();
-    await copiado;
-    mostrarFeedback("Este navegador não envia arquivos direto. Baixei o vídeo e copiei o texto.");
-  });
-
-  $("btn-baixar").addEventListener("click", () => {
-    if (resultado) {
-      baixarVideo();
-    }
-  });
-
-  $("btn-copiar").addEventListener("click", async () => {
-    if (resultado && (await copiarTexto(resultado.texto))) {
-      mostrarFeedback("Texto copiado!");
-    }
-  });
-
   confirmarComDoisToques($("btn-nova"), "Toque de novo: apaga este vídeo do app", async () => {
-    if (resultado) {
-      await EntregaArmazenamento.apagarSessao(resultado.sessaoId).catch(() => {});
-      URL.revokeObjectURL(resultado.url);
-      videoFinal.removeAttribute("src");
-      resultado = null;
+    const atual = resultadoView.obterAtual();
+    if (atual) {
+      await EntregaArmazenamento.apagarSessao(atual.sessaoId).catch(() => {});
+      resultadoView.limpar();
     }
 
     sessao = null;
@@ -819,7 +491,8 @@
       return;
     }
 
-    sessoes = sessoes.filter((s) => !resultado || s.id !== resultado.sessaoId);
+    const atual = resultadoView.obterAtual();
+    sessoes = sessoes.filter((s) => !atual || s.id !== atual.sessaoId);
     pendente = sessoes.sort((a, b) => b.iniciadoEm - a.iniciadoEm)[0] || null;
 
     if (!pendente || gravador) {
@@ -855,7 +528,7 @@
 
     sessao = pendente;
     pendente = null;
-    mostrarResultado(
+    mostrarTelaResultado(
       sessao,
       videoRecuperado,
       interrompida ? "Gravação recuperada. O final do vídeo pode estar cortado." : ""
