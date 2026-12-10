@@ -3,11 +3,58 @@ function field(id, value) {
   return id + len + value;
 }
 
+function sanitizeAscii(text, maxLength) {
+  const clean = (text || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^\x20-\x7E]/g, "")
+    .trim();
+
+  return typeof maxLength === "number" ? clean.slice(0, maxLength) : clean;
+}
+
+function normalizePixKey(raw) {
+  const trimmed = (raw || "").trim();
+
+  if (!trimmed) {
+    throw new Error("Informe a chave PIX");
+  }
+
+  // Chave aleatória (UUID/EVP)
+  if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(trimmed)) {
+    return trimmed;
+  }
+
+  // E-mail
+  if (trimmed.includes("@")) {
+    return trimmed.toLowerCase();
+  }
+
+  // Telefone internacional com +
+  if (trimmed.startsWith("+")) {
+    return "+" + trimmed.replace(/\D/g, "");
+  }
+
+  const digits = trimmed.replace(/\D/g, "");
+
+  // Telefone brasileiro com parênteses (ex: (11) 99999-9999)
+  if (/[()]/.test(trimmed) && (digits.length === 10 || digits.length === 11)) {
+    return "+55" + digits;
+  }
+
+  // CPF (11 dígitos) ou CNPJ (14 dígitos), com ou sem máscara
+  if (/^[\d.\-/\s]+$/.test(trimmed) && (digits.length === 11 || digits.length === 14)) {
+    return digits;
+  }
+
+  return trimmed;
+}
+
 function crc16(data) {
   let crc = 0xffff;
 
   for (let i = 0; i < data.length; i++) {
-    crc ^= data.charCodeAt(i) << 8;
+    crc ^= (data.charCodeAt(i) & 0xff) << 8;
 
     for (let j = 0; j < 8; j++) {
       if (crc & 0x8000) {
@@ -43,7 +90,9 @@ function normalizeReference(raw) {
     return "***";
   }
 
-  const sanitized = raw.trim().replace(/[^A-Za-z0-9]/g, "").slice(0, 25);
+  const sanitized = sanitizeAscii(raw)
+    .replace(/[^A-Za-z0-9]/g, "")
+    .slice(0, 25);
 
   if (!sanitized) {
     return null;
@@ -59,21 +108,23 @@ function buildPixPayload({ key, amount, description, reference }) {
 
   let merchantAccount = "";
   merchantAccount += field("00", "br.gov.bcb.pix");
-  merchantAccount += field("01", key.trim());
-  payload += field("26", merchantAccount);
+  merchantAccount += field("01", normalizePixKey(key));
 
+  const cleanDescription = sanitizeAscii(description);
+  if (cleanDescription) {
+    const maxDescriptionLen = 99 - merchantAccount.length - 4;
+    if (maxDescriptionLen > 0) {
+      merchantAccount += field("02", cleanDescription.slice(0, maxDescriptionLen));
+    }
+  }
+
+  payload += field("26", merchantAccount);
   payload += field("52", "0000");
   payload += field("53", "986");
   payload += field("54", formatAmount(amount));
   payload += field("58", "BR");
-  payload += field("59", "***");
-  payload += field("60", "***");
-
-  let additionalData = "";
-
-  if (description && description.trim()) {
-    additionalData += field("08", description.trim());
-  }
+  payload += field("59", "PIX");
+  payload += field("60", "BRASIL");
 
   const txid = normalizeReference(reference);
 
@@ -81,9 +132,7 @@ function buildPixPayload({ key, amount, description, reference }) {
     throw new Error("Referência inválida. Use apenas letras e números.");
   }
 
-  additionalData += field("05", txid);
-  payload += field("62", additionalData);
-
+  payload += field("62", field("05", txid));
   payload += "6304";
 
   const checksum = crc16(payload);
