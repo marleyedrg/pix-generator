@@ -1,10 +1,8 @@
 // Página "Registrar entrega": iniciar gravação -> formulário -> vídeo + texto para o WhatsApp.
 (function () {
   const RASCUNHO_KEY = "entrega-rascunho-v2";
-  const CAMPOS = ["produto", "quantidade", "recebedor"];
+  const CAMPOS = ["recebedor"];
   const OBRIGATORIOS = {
-    produto: "Informe o produto",
-    quantidade: "Informe a quantidade",
     recebedor: "Informe quem está recebendo",
   };
 
@@ -24,8 +22,11 @@
   const statusTempo = $("status-tempo");
   const statusTamanho = $("status-tamanho");
   const horaInicioInput = $("hora-inicio");
+  const incluirHorario = $("incluir-horario");
   const resumoInicioInput = $("resumo-inicio");
   const resumoFimInput = $("resumo-fim");
+  const incluirGps = $("incluir-gps");
+  const caixaGps = $("gps");
   const gpsStatus = $("gps-status");
   const gpsLink = $("gps-link");
   const secaoResultado = $("secao-resultado");
@@ -116,29 +117,29 @@
     const d = new Date(s.finalizadoEm || s.iniciadoEm);
     const data = `${d.getFullYear()}${doisDigitos(d.getMonth() + 1)}${doisDigitos(d.getDate())}`;
     const hora = `${doisDigitos(d.getHours())}${doisDigitos(d.getMinutes())}${doisDigitos(d.getSeconds())}`;
-    const base = (s.dados && (s.dados.produto || s.dados.recebedor)) || "entrega";
+    const base = (s.dados && s.dados.recebedor) || "entrega";
     return `entrega-${data}-${hora}-${slug(base)}.mp4`;
   }
 
   function montarTexto(s) {
     const d = s.dados || {};
-    const linhas = [
-      `*Produto:* ${d.produto || "-"}`,
-      `*Quantidade:* ${d.quantidade || "-"}`,
-      `*Recebido por:* ${d.recebedor || "-"}`,
-      `*Início:* ${formatarDataHoraExata(s.iniciadoEm)}`,
-      `*Fim:* ${formatarDataHoraExata(s.finalizadoEm || s.iniciadoEm)}`,
-    ];
+    const linhas = [];
 
-    if (s.posicao) {
-      linhas.push(`*Localização:* ${linkMaps(s.posicao)}`);
-      linhas.push(`*Coordenadas:* ${coordenadas(s.posicao)} (precisão ±${s.posicao.precisao} m)`);
-    } else {
-      linhas.push("*Localização:* GPS indisponível");
+    if (d.recebedor) {
+      linhas.push(d.recebedor);
     }
 
-    const pausasTexto = s.pausas ? ` (pausado ${s.pausas}x)` : "";
-    linhas.push(`*Vídeo:* ${formatarTempo(s.duracaoMs || 0)}${pausasTexto}`);
+    if (s.incluirHorario) {
+      linhas.push(formatarDataHoraExata(s.iniciadoEm));
+      linhas.push(formatarDataHoraExata(s.finalizadoEm || s.iniciadoEm));
+    }
+
+    if (s.posicao) {
+      linhas.push(linkMaps(s.posicao));
+      linhas.push(`${coordenadas(s.posicao)} (±${s.posicao.precisao} m)`);
+    } else if (s.incluirGps) {
+      linhas.push("GPS indisponível");
+    }
 
     return linhas.join("\n");
   }
@@ -243,15 +244,6 @@
       if (!valor) {
         adicionarErro(input, mensagem);
         primeiroInvalido = primeiroInvalido || input;
-        return;
-      }
-
-      if (campo === "quantidade") {
-        const numero = Number(valor.replace(",", "."));
-        if (!Number.isFinite(numero) || numero <= 0) {
-          adicionarErro(input, "Informe uma quantidade numérica maior que zero");
-          primeiroInvalido = primeiroInvalido || input;
-        }
       }
     });
 
@@ -383,6 +375,34 @@
 
   $("btn-gps").addEventListener("click", iniciarGps);
 
+  incluirHorario.addEventListener("change", () => {
+    if (sessao && gravador) {
+      sessao.incluirHorario = incluirHorario.checked;
+      persistirSessao();
+    }
+  });
+
+  incluirGps.addEventListener("change", () => {
+    const ativo = incluirGps.checked;
+    caixaGps.hidden = !ativo;
+
+    if (ativo) {
+      iniciarGps();
+    } else {
+      pararGps();
+      melhorPosicao = null;
+      mostrarGps();
+    }
+
+    if (sessao && gravador) {
+      sessao.incluirGps = ativo;
+      if (!ativo) {
+        sessao.posicao = null;
+      }
+      persistirSessao();
+    }
+  });
+
   /* ---------- tela ligada ---------- */
 
   async function pedirWakeLock() {
@@ -446,29 +466,43 @@
     cardRecuperar.hidden = true;
   }
 
-  btnIniciar.addEventListener("click", async () => {
+  async function iniciarGravacao() {
     if (gravador) {
       return;
     }
 
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      mostrarTelaInicio();
       mostrarAviso(avisoInicio, "Este navegador não permite gravar vídeo. Abra pelo Chrome, num endereço https.", true);
       return;
     }
 
     if (!Gravador.escolherMime()) {
+      mostrarTelaInicio();
       mostrarAviso(avisoInicio, mensagemErroCamera({ name: "SemMp4Error" }), true);
       return;
     }
 
     btnIniciar.disabled = true;
-    mostrarAviso(avisoInicio, "Abrindo a câmera… se o celular pedir, permita câmera e microfone.");
+    secaoInicio.hidden = true;
+    secaoForm.hidden = true;
+    secaoResultado.hidden = true;
+    cardRecuperar.hidden = true;
+    definirEstadoStatus("salvando", "Abrindo câmera…");
+    statusTempo.textContent = "";
+    statusTamanho.textContent = "";
+    status.hidden = false;
 
     const agora = new Date();
     const iniciadoEm = agora.getTime();
     const iniciadoEmISO = formatarIsoComFuso(agora);
 
     form.reset();
+    incluirHorario.checked = false;
+    incluirGps.checked = false;
+    caixaGps.hidden = true;
+    pararGps();
+    melhorPosicao = null;
     limparErros();
     mostrarAviso(aviso, "");
     horaInicioInput.value = formatarDataHoraExata(agora);
@@ -478,6 +512,8 @@
       dados: lerDados(),
       iniciadoEm,
       iniciadoEmISO,
+      incluirHorario: false,
+      incluirGps: false,
       posicao: null,
       pausas: 0,
       duracaoMs: 0,
@@ -505,6 +541,7 @@
       await EntregaArmazenamento.apagarSessao(sessao.id).catch(() => {});
       sessao = null;
       btnIniciar.disabled = false;
+      mostrarTelaInicio();
       mostrarAviso(avisoInicio, mensagemErroCamera(erro), true);
       return;
     }
@@ -516,12 +553,13 @@
     inicioTrecho = Date.now();
     definirEstadoStatus("gravando", "Gravando");
     mostrarTelaGravando();
-    iniciarGps();
     atualizarStatus();
     relogio = setInterval(atualizarStatus, 500);
     pedirWakeLock();
     window.scrollTo({ top: 0, behavior: "smooth" });
-  });
+  }
+
+  btnIniciar.addEventListener("click", iniciarGravacao);
 
   form.addEventListener("submit", (evento) => {
     evento.preventDefault();
@@ -609,7 +647,9 @@
     sessao.dados = lerDados();
     sessao.duracaoMs = tempoGravadoMs;
     sessao.pausas = pausas;
-    sessao.posicao = melhorPosicao || sessao.posicao;
+    sessao.incluirHorario = incluirHorario.checked;
+    sessao.incluirGps = incluirGps.checked;
+    sessao.posicao = incluirGps.checked ? (melhorPosicao || sessao.posicao) : null;
     sessao.finalizadoEm = fim.getTime();
     sessao.finalizadoEmISO = formatarIsoComFuso(fim);
     await EntregaArmazenamento.salvarSessao(sessao).catch(() => {});
@@ -760,8 +800,12 @@
     localStorage.removeItem(RASCUNHO_KEY);
     mostrarAviso(avisoInicio, "");
     mostrarAviso(aviso, "");
-    mostrarTelaInicio();
-    verificarPendentes();
+    await verificarPendentes();
+    if (pendente) {
+      mostrarTelaInicio();
+      return;
+    }
+    iniciarGravacao();
   });
 
   /* ---------- recuperação ---------- */
@@ -785,7 +829,7 @@
 
     const quando = formatarDataHoraExata(pendente.finalizadoEm || pendente.iniciadoEm);
     const situacao = pendente.finalizadoEm ? "finalizada" : "interrompida";
-    const titulo = (pendente.dados && (pendente.dados.produto || pendente.dados.recebedor)) || "Entrega";
+    const titulo = (pendente.dados && pendente.dados.recebedor) || "Entrega";
     recuperarTexto.textContent = `${titulo} · ${quando} (${situacao})`;
     cardRecuperar.hidden = false;
   }
@@ -827,8 +871,14 @@
 
   /* ---------- início ---------- */
 
-  mostrarTelaInicio();
-  verificarPendentes();
+  (async () => {
+    await verificarPendentes();
+    if (pendente) {
+      mostrarTelaInicio();
+      return;
+    }
+    iniciarGravacao();
+  })();
 
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {

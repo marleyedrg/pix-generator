@@ -28,7 +28,7 @@
       </div>
     </section>
 
-    <section class="entrega-inicio" id="secao-inicio">
+    <section class="entrega-inicio" id="secao-inicio" hidden>
       <button type="button" class="btn btn--primary btn--iniciar-gravacao" id="btn-iniciar">Iniciar gravação</button>
       <p class="aviso" id="aviso-inicio" role="alert" hidden></p>
     </section>
@@ -39,18 +39,10 @@
         <div class="field">
           <label for="hora-inicio">Hora de início</label>
           <input type="text" id="hora-inicio" name="horaInicio" readonly>
-        </div>
-
-        <div class="field-row">
-          <div class="field">
-            <label for="produto">Produto <span class="required">*</span></label>
-            <input type="text" id="produto" name="produto" placeholder="Nome do produto" required>
-          </div>
-
-          <div class="field">
-            <label for="quantidade">Quantidade <span class="required">*</span></label>
-            <input type="number" id="quantidade" name="quantidade" placeholder="Ex: 2" min="1" step="any" inputmode="decimal" required>
-          </div>
+          <label class="gps-toggle" for="incluir-horario">
+            <input type="checkbox" id="incluir-horario" name="incluirHorario">
+            <span>Incluir horário na mensagem</span>
+          </label>
         </div>
 
         <div class="field">
@@ -59,8 +51,11 @@
         </div>
 
         <div class="field">
-          <span class="label">Localização atual <span class="required">*</span></span>
-          <div class="gps" id="gps" data-qualidade="buscando">
+          <label class="gps-toggle" for="incluir-gps">
+            <input type="checkbox" id="incluir-gps" name="incluirGps">
+            <span>Incluir localização atual</span>
+          </label>
+          <div class="gps" id="gps" data-qualidade="buscando" hidden>
             <p class="gps__status" id="gps-status">Buscando localização…</p>
             <p class="gps__dica" id="gps-dica" hidden></p>
             <a class="gps__link" id="gps-link" target="_blank" rel="noopener" hidden></a>

@@ -660,6 +660,22 @@ a.btn {
   color: var(--color-text-muted);
 }
 
+.gps-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.gps-toggle input[type="checkbox"] {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
 .page--entrega {
   min-height: 100vh;
   display: flex;
