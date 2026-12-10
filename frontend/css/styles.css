@@ -377,19 +377,26 @@ textarea.invalid {
 }
 
 .payment-page__qr {
-  display: flex;
+  position: relative;
+  display: inline-flex;
   justify-content: center;
-  padding: 1.25rem;
-  background: linear-gradient(135deg, #fff7d9 0%, #fefdf8 100%);
-  border: 1px solid rgba(47, 129, 214, 0.28);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  margin-bottom: 1.25rem;
+  align-items: center;
+  padding: 1.5rem;
+  background: #ffffff;
+  border: 3px solid var(--color-primary);
+  border-radius: 20px;
+  box-shadow:
+    0 0 0 6px rgba(255, 213, 79, 0.14),
+    0 20px 44px rgba(2, 10, 26, 0.55);
+  margin-bottom: 1.5rem;
 }
 
 .payment-page__qr img,
 .payment-page__qr canvas {
   display: block;
+  max-width: 100%;
+  height: auto;
+  image-rendering: pixelated;
 }
 
 .payment-page__details {
