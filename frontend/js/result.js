@@ -36,11 +36,11 @@ try {
 
     new QRCode(qrContainer, {
       text: payload,
-      width: 240,
-      height: 240,
+      width: 320,
+      height: 320,
       colorDark: "#000000",
       colorLight: "#ffffff",
-      correctLevel: QRCode.CorrectLevel.H,
+      correctLevel: QRCode.CorrectLevel.M,
     });
   }
 } catch {

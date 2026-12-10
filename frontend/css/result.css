@@ -1,0 +1,291 @@
+:root {
+  --bg-dark: #0b1320;
+  --card-bg: rgba(25, 36, 52, 0.72);
+  --card-border: rgba(255, 255, 255, 0.12);
+  --gold-light: #ffd15c;
+  --gold-main: #f4b731;
+  --gold-dark: #e59a1a;
+  --pix-teal: #32bcad;
+  --text-main: #f5f7fa;
+  --text-muted: #9aa7b8;
+  --pill-cream: #f8eed4;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  min-height: 100dvh;
+  background-color: var(--bg-dark);
+  background-image:
+    radial-gradient(circle at 85% 10%, rgba(50, 188, 173, 0.18), transparent 40%),
+    radial-gradient(circle at 10% 50%, rgba(244, 183, 49, 0.12), transparent 45%),
+    radial-gradient(circle at 90% 60%, rgba(244, 183, 49, 0.1), transparent 40%);
+  color: var(--text-main);
+  display: flex;
+  justify-content: center;
+  padding: 12px 10px;
+}
+
+.pix-screen {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Cabeçalho compacto */
+.pix-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 6px;
+}
+
+.pix-header h1 {
+  font-size: 1rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  background: none;
+  border: none;
+  color: var(--text-main);
+  font-size: 1.25rem;
+  text-decoration: none;
+  cursor: pointer;
+  opacity: 0.85;
+}
+
+.icon-spacer {
+  width: 34px;
+}
+
+/* Card principal com menos padding lateral para liberar o QR */
+.pix-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 22px;
+  padding: 18px 12px 16px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Valor */
+.amount-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.amount-value {
+  font-size: 2.1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+}
+
+.amount-value span:first-child {
+  color: var(--gold-main);
+  margin-right: 4px;
+}
+
+/* QR Code grande e fluido */
+.qr-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  padding: 8px;
+  margin-bottom: 14px;
+}
+
+.qr-box {
+  background: #ffffff;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 12px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+.qr-box img,
+.qr-box canvas,
+.qr-box svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Cantoneiras douradas */
+.qr-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background:
+    linear-gradient(to right, var(--gold-main) 28px, transparent 28px) top left,
+    linear-gradient(to bottom, var(--gold-main) 28px, transparent 28px) top left,
+    linear-gradient(to left, var(--gold-main) 28px, transparent 28px) top right,
+    linear-gradient(to bottom, var(--gold-main) 28px, transparent 28px) top right,
+    linear-gradient(to right, var(--gold-main) 28px, transparent 28px) bottom left,
+    linear-gradient(to top, var(--gold-main) 28px, transparent 28px) bottom left,
+    linear-gradient(to left, var(--gold-main) 28px, transparent 28px) bottom right,
+    linear-gradient(to top, var(--gold-main) 28px, transparent 28px) bottom right;
+  background-repeat: no-repeat;
+  background-size: 30px 3px, 3px 30px;
+  pointer-events: none;
+}
+
+/* Balão "Escaneie o QR Code" */
+.scan-tip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--pill-cream);
+  color: #1a2230;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 7px 16px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.scan-tip::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 10px;
+  height: 10px;
+  background: var(--pill-cream);
+}
+
+/* Seção de Referência compacta */
+.reference-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reference-box {
+  width: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 12px 4px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.reference-box[hidden] {
+  display: none;
+}
+
+.ref-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text-muted);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.ref-content {
+  font-size: 0.82rem;
+  line-height: 1.35;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.ref-label {
+  color: var(--text-muted);
+}
+
+.ref-value {
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+/* Botões de Ação */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  transition: transform 0.15s ease, filter 0.15s ease, background 0.15s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+  color: #141a24;
+  box-shadow: 0 8px 20px rgba(244, 183, 49, 0.25);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.05);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-main);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.copy-feedback {
+  text-align: center;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--pix-teal);
+}

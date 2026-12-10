@@ -1,9 +1,10 @@
-const CACHE_NAME = "pix-generator-pwa-v26";
+const CACHE_NAME = "pix-generator-pwa-v27";
 
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
   "./frontend/css/styles.css",
+  "./frontend/css/result.css",
   "./frontend/js/app.js",
   "./frontend/js/pix.js",
   "./frontend/js/qrcode.min.js",
