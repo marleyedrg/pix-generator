@@ -1,4 +1,4 @@
-const CACHE_NAME = "pix-generator-pwa-v7";
+const CACHE_NAME = "pix-generator-pwa-v8";
 
 const ASSETS_TO_CACHE = [
   "./",
@@ -11,6 +11,7 @@ const ASSETS_TO_CACHE = [
   "./frontend/result.html",
   "./frontend/entrega.html",
   "./frontend/js/entrega.js",
+  "./frontend/js/mp4-fix.js",
   "./frontend/js/gravador.js",
   "./manifest.json",
   "./icons/icon-192.png",

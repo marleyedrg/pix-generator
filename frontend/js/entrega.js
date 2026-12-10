@@ -806,11 +806,16 @@
       await EntregaArmazenamento.salvarSessao(pendente).catch(() => {});
     }
 
+    const bruto = new Blob(pedacos, { type: "video/mp4" });
+    const videoRecuperado = window.Mp4Fix
+      ? await window.Mp4Fix.defragmentarBlob(bruto)
+      : bruto;
+
     sessao = pendente;
     pendente = null;
     mostrarResultado(
       sessao,
-      new Blob(pedacos, { type: "video/mp4" }),
+      videoRecuperado,
       interrompida ? "Gravação recuperada. O final do vídeo pode estar cortado." : ""
     );
   });

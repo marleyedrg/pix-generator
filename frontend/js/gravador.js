@@ -212,7 +212,11 @@
             this.liberar();
             await this.gravacoesPendentes;
             const pedacos = await Armazenamento.lerPedacos(this.sessao);
-            resolve(new Blob(pedacos, { type: "video/mp4" }));
+            const bruto = new Blob(pedacos, { type: "video/mp4" });
+            const video = window.Mp4Fix
+              ? await window.Mp4Fix.defragmentarBlob(bruto)
+              : bruto;
+            resolve(video);
           } catch (erro) {
             reject(erro);
           }
