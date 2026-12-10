@@ -1,6 +1,6 @@
 const RESULT_KEY = "pix-generator-result";
 
-const amountEl = document.getElementById("payment-amount");
+const amountValueEl = document.getElementById("payment-amount-value");
 const qrContainer = document.getElementById("qr-container");
 const descriptionRow = document.getElementById("description-row");
 const descriptionEl = document.getElementById("payment-description");
@@ -21,16 +21,13 @@ try {
     window.location.href = indexPagePath;
   } else {
     payload = result.payload;
-    amountEl.textContent = `R$ ${result.amount}`;
+    amountValueEl.textContent = result.amount;
 
     if (result.description) {
       const descriptionText = result.description.trim();
 
       if (descriptionText) {
         descriptionEl.textContent = descriptionText;
-        descriptionEl.style.fontSize = getComputedStyle(amountEl).fontSize;
-        descriptionEl.style.lineHeight = "1.1";
-        descriptionEl.style.fontWeight = "700";
         descriptionRow.hidden = false;
       }
     }
@@ -39,11 +36,11 @@ try {
 
     new QRCode(qrContainer, {
       text: payload,
-      width: 280,
-      height: 280,
+      width: 240,
+      height: 240,
       colorDark: "#000000",
       colorLight: "#ffffff",
-      correctLevel: QRCode.CorrectLevel.M,
+      correctLevel: QRCode.CorrectLevel.H,
     });
   }
 } catch {

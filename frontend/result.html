@@ -3,35 +3,117 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#061b3f">
+  <meta name="theme-color" content="#051530">
   <link rel="manifest" href="../manifest.json">
   <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png">
   <link rel="apple-touch-icon" href="../icons/icon-192.png">
-  <title>PIX - Pagamento</title>
-  <link rel="stylesheet" href="./css/styles.css?v=23">
+  <title>Pagar com Pix</title>
+  <link rel="stylesheet" href="./css/styles.css?v=26">
 </head>
 <body>
   <main class="page payment-page">
-    <p class="payment-page__amount" id="payment-amount">R$ 0,00</p>
+    <header class="payment-topbar">
+      <a href="../index.html" class="payment-topbar__back" aria-label="Voltar">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"/>
+        </svg>
+      </a>
+      <div class="payment-topbar__brand">
+        <svg class="pix-icon" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true">
+          <path fill="#32bcad" d="M23.7 13.7l-4.4-4.4a3.2 3.2 0 0 0-4.6 0l-4.4 4.4a3.2 3.2 0 0 0 0 4.6l4.4 4.4a3.2 3.2 0 0 0 4.6 0l4.4-4.4a3.2 3.2 0 0 0 0-4.6zm-6.7 6.7a1.4 1.4 0 0 1-2 0l-3.4-3.4a1.4 1.4 0 0 1 0-2l3.4-3.4a1.4 1.4 0 0 1 2 0l3.4 3.4a1.4 1.4 0 0 1 0 2z"/>
+          <path fill="#32bcad" d="M16 7.5l2.3-2.3a1.5 1.5 0 0 1 2.1 0l1.9 1.9-4.2 4.2a2.9 2.9 0 0 1-4.2 0L9.7 7.1l1.9-1.9a1.5 1.5 0 0 1 2.1 0zM16 24.5l-2.3 2.3a1.5 1.5 0 0 1-2.1 0l-1.9-1.9 4.2-4.2a2.9 2.9 0 0 1 4.2 0l4.2 4.2-1.9 1.9a1.5 1.5 0 0 1-2.1 0z"/>
+        </svg>
+        <span>Pagar com Pix</span>
+      </div>
+      <span class="payment-topbar__spacer" aria-hidden="true"></span>
+    </header>
 
-    <div class="payment-page__qr" id="qr-container"></div>
+    <section class="payment-amount-card">
+      <span class="payment-amount-card__label">Valor do Pix</span>
+      <p class="payment-page__amount" id="payment-amount">
+        <span class="payment-amount__currency">R$</span>
+        <span class="payment-amount__value" id="payment-amount-value">0,00</span>
+      </p>
+      <div class="payment-status-pill">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 7v5l3 2"/>
+        </svg>
+        <span>Aguardando pagamento</span>
+      </div>
+    </section>
+
+    <section class="payment-qr-card">
+      <div class="payment-page__qr-wrap">
+        <span class="qr-corner qr-corner--tl" aria-hidden="true"></span>
+        <span class="qr-corner qr-corner--tr" aria-hidden="true"></span>
+        <span class="qr-corner qr-corner--bl" aria-hidden="true"></span>
+        <span class="qr-corner qr-corner--br" aria-hidden="true"></span>
+        <div class="payment-page__qr" id="qr-container"></div>
+        <div class="qr-center-badge" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28">
+            <path fill="#32bcad" d="M23.7 13.7l-4.4-4.4a3.2 3.2 0 0 0-4.6 0l-4.4 4.4a3.2 3.2 0 0 0 0 4.6l4.4 4.4a3.2 3.2 0 0 0 4.6 0l4.4-4.4a3.2 3.2 0 0 0 0-4.6zm-6.7 6.7a1.4 1.4 0 0 1-2 0l-3.4-3.4a1.4 1.4 0 0 1 0-2l3.4-3.4a1.4 1.4 0 0 1 2 0l3.4 3.4a1.4 1.4 0 0 1 0 2z"/>
+          </svg>
+        </div>
+      </div>
+      <div class="payment-qr-card__footer">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 8V6a2 2 0 0 1 2-2h2"/>
+          <path d="M4 16v2a2 2 0 0 0 2 2h2"/>
+          <path d="M16 4h2a2 2 0 0 1 2 2v2"/>
+          <path d="M16 20h2a2 2 0 0 0 2-2v-2"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+        <span>Escaneie o QR Code para pagar</span>
+      </div>
+    </section>
 
     <dl class="payment-page__details">
       <div class="payment-page__detail" id="description-row" hidden>
-        <dt>Descrição</dt>
-        <dd id="payment-description"></dd>
+        <div class="payment-detail__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <path d="M14 2v6h6"/>
+            <path d="M8 13h8"/>
+            <path d="M8 17h5"/>
+          </svg>
+        </div>
+        <div class="payment-detail__body">
+          <dt>Descrição</dt>
+          <dd id="payment-description"></dd>
+        </div>
       </div>
       <div class="payment-page__detail">
-        <dt>Referência</dt>
-        <dd id="payment-reference"></dd>
+        <div class="payment-detail__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 3h16v18l-2-1.5L16 21l-2-1.5L12 21l-2-1.5L8 21l-2-1.5L4 21V3z"/>
+            <path d="M8 8h8"/>
+            <path d="M8 12h6"/>
+          </svg>
+        </div>
+        <div class="payment-detail__body">
+          <dt>Referência</dt>
+          <dd id="payment-reference"></dd>
+        </div>
       </div>
     </dl>
 
-    <p class="payment-page__hint">Escaneie o QR Code para pagar</p>
-
     <div class="payment-page__actions">
-      <button type="button" class="btn btn--primary btn--copy" id="copy-btn">Copiar código</button>
-      <a href="../index.html" class="btn btn--secondary">Novo PIX</a>
+      <button type="button" class="btn btn--primary btn--copy" id="copy-btn">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+        <span>Copiar código</span>
+      </button>
+      <a href="../index.html" class="btn btn--novo-pix">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 8v8"/>
+          <path d="M8 12h8"/>
+        </svg>
+        <span>Novo PIX</span>
+      </a>
     </div>
 
     <p class="copy-feedback" id="copy-feedback" hidden>Copiado!</p>
