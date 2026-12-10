@@ -874,6 +874,47 @@ a.btn {
   background: rgba(255, 255, 255, 0.06);
 }
 
+.pix-opcional {
+  margin-bottom: 1.1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.pix-opcional__resumo {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.pix-opcional__resumo::-webkit-details-marker {
+  display: none;
+}
+
+.pix-opcional__resumo::after {
+  content: "+";
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  line-height: 1;
+}
+
+.pix-opcional[open] .pix-opcional__resumo::after {
+  content: "−";
+}
+
+.pix-opcional__conteudo {
+  padding: 0.25rem 0.9rem 0.4rem;
+  border-top: 1px solid var(--color-border);
+}
+
 .entrega-inicio {
   flex: 1;
   display: flex;
