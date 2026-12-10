@@ -1,4 +1,4 @@
-const CACHE_NAME = "pix-generator-pwa-v22";
+const CACHE_NAME = "pix-generator-pwa-v23";
 
 const ASSETS_TO_CACHE = [
   "./",
@@ -60,9 +60,9 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Network-first: busca a versão mais recente quando online e usa cache se estiver offline.
+  // Network-first: busca a versão mais recente (revalidando HTTP cache) e usa cache se estiver offline.
   event.respondWith(
-    fetch(request)
+    fetch(request, { cache: "no-cache" })
       .then((networkResponse) => {
         if (networkResponse && networkResponse.status === 200) {
           const responseClone = networkResponse.clone();
