@@ -3,8 +3,57 @@ const form = document.getElementById("pix-form");
 const STORAGE_KEY = "pix-generator-fields";
 const RESULT_KEY = "pix-generator-result";
 const RECENT_AMOUNTS_KEY = "pix-generator-recent-amounts";
+const STATE_CACHE_KEY = "pix-generator-state";
 const SAVED_FIELDS = ["key"];
 const MAX_RECENT_AMOUNTS = 8;
+
+let detectedState = sessionStorage.getItem(STATE_CACHE_KEY) || "";
+let statePromise = null;
+
+function detectCurrentState() {
+  if (detectedState) {
+    return Promise.resolve(detectedState);
+  }
+
+  if (statePromise) {
+    return statePromise;
+  }
+
+  if (!("geolocation" in navigator) || !navigator.onLine) {
+    return Promise.resolve("");
+  }
+
+  statePromise = new Promise((resolve) => {
+    navigator.geolocation.getCurrentPosition(
+      async (position) => {
+        try {
+          const { latitude, longitude } = position.coords;
+          const url = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${latitude}&longitude=${longitude}&localityLanguage=pt`;
+          const response = await fetch(url);
+          if (!response.ok) {
+            resolve("");
+            return;
+          }
+          const data = await response.json();
+          const state = data.principalSubdivision || data.city || data.locality || "";
+          if (state) {
+            detectedState = state;
+            sessionStorage.setItem(STATE_CACHE_KEY, state);
+          }
+          resolve(detectedState);
+        } catch {
+          resolve("");
+        }
+      },
+      () => resolve(""),
+      { enableHighAccuracy: false, timeout: 8000, maximumAge: 5 * 60 * 1000 }
+    );
+  });
+
+  return statePromise;
+}
+
+detectCurrentState();
 
 const recentAmountsSection = document.getElementById("recent-amounts");
 const recentAmountsList = document.getElementById("recent-amounts-list");
@@ -134,7 +183,7 @@ function validateForm(data) {
   return valid;
 }
 
-form.addEventListener("submit", (event) => {
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   const data = {
@@ -148,8 +197,15 @@ form.addEventListener("submit", (event) => {
     return;
   }
 
+  const city =
+    detectedState ||
+    (await Promise.race([
+      detectCurrentState(),
+      new Promise((resolve) => setTimeout(() => resolve(""), 2500)),
+    ]));
+
   try {
-    const payload = buildPixPayload(data);
+    const payload = buildPixPayload({ ...data, city });
     const amount = formatAmountDisplay(data.amount);
     const reference = normalizeReference(data.reference);
 

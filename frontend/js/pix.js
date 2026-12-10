@@ -101,7 +101,7 @@ function normalizeReference(raw) {
   return sanitized;
 }
 
-function buildPixPayload({ key, amount, description, reference }) {
+function buildPixPayload({ key, amount, description, reference, city }) {
   let payload = "";
 
   payload += field("00", "01");
@@ -124,7 +124,9 @@ function buildPixPayload({ key, amount, description, reference }) {
   payload += field("54", formatAmount(amount));
   payload += field("58", "BR");
   payload += field("59", "PIX");
-  payload += field("60", "BRASIL");
+
+  const merchantCity = sanitizeAscii(city, 15).toUpperCase() || "BRASIL";
+  payload += field("60", merchantCity);
 
   const txid = normalizeReference(reference);
 
