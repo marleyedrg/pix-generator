@@ -5,23 +5,24 @@
 }
 
 :root {
-  --color-bg: #061b3f;
-  --color-surface: #10315d;
+  --color-bg: #051530;
+  --color-surface: rgba(14, 42, 82, 0.78);
+  --color-surface-solid: #0e2a52;
   --color-surface-hover: #16477e;
-  --color-border: #3d89d7;
-  --color-text: #fef7dc;
-  --color-text-muted: #9ec5e8;
+  --color-border: rgba(158, 197, 232, 0.22);
+  --color-text: #f8fafc;
+  --color-text-muted: #94b8db;
   --color-primary: #ffd54f;
   --color-primary-hover: #ffe07d;
-  --color-primary-glow: rgba(255, 213, 79, 0.25);
-  --color-secondary: #2f81d6;
-  --color-secondary-hover: #4c97df;
+  --color-primary-glow: rgba(255, 213, 79, 0.22);
+  --color-secondary: #1e4b85;
+  --color-secondary-hover: #285fa3;
   --color-error: #ff8d65;
   --color-success: #5fb2ff;
-  --radius: 12px;
-  --radius-sm: 8px;
-  --shadow: 0 12px 32px rgba(2, 14, 37, 0.35);
-  --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 18px 40px rgba(2, 10, 26, 0.45);
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
 }
  
 body {
@@ -141,6 +142,8 @@ body {
 
 .card {
   background: var(--color-surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   padding: 1.75rem;
@@ -184,14 +187,14 @@ label {
 input,
 textarea {
   width: 100%;
-  padding: 0.65rem 0.85rem;
-  background: var(--color-bg);
+  padding: 0.75rem 0.95rem;
+  background: rgba(5, 21, 48, 0.75);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   color: var(--color-text);
   font-family: inherit;
   font-size: 0.95rem;
-  transition: border-color 0.15s, box-shadow 0.15s;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
 }
 
 input:focus,

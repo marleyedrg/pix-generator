@@ -1,4 +1,4 @@
-const CACHE_NAME = "pix-generator-pwa-v15";
+const CACHE_NAME = "pix-generator-pwa-v16";
 
 const ASSETS_TO_CACHE = [
   "./",
@@ -60,28 +60,26 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // Network-first: busca a versão mais recente quando online e usa cache se estiver offline.
   event.respondWith(
-    caches.match(request).then((cachedResponse) => {
-      if (cachedResponse) {
-        return cachedResponse;
-      }
-
-      return fetch(request)
-        .then((networkResponse) => {
-          if (!networkResponse || networkResponse.status !== 200) {
-            return networkResponse;
-          }
-
+    fetch(request)
+      .then((networkResponse) => {
+        if (networkResponse && networkResponse.status === 200) {
           const responseClone = networkResponse.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(request, responseClone));
-          return networkResponse;
-        })
-        .catch(() => {
+        }
+        return networkResponse;
+      })
+      .catch(() =>
+        caches.match(request).then((cachedResponse) => {
+          if (cachedResponse) {
+            return cachedResponse;
+          }
           if (request.mode === "navigate") {
             return caches.match("./index.html");
           }
           return null;
-        });
-    })
+        })
+      )
   );
 });
