@@ -1,8 +1,6 @@
 // Página "Registrar entrega": orquestra gravação, formulário e recuperação.
 (function () {
   const {
-    formatarTempo,
-    formatarTamanho,
     formatarIsoComFuso,
     formatarDataHoraExata,
     mensagemErroCamera,
@@ -24,10 +22,6 @@
   const secaoInicio = $("secao-inicio");
   const secaoForm = $("secao-form");
   const acoesGravando = $("acoes-gravando");
-  const status = $("status");
-  const statusTexto = $("status-texto");
-  const statusTempo = $("status-tempo");
-  const statusTamanho = $("status-tamanho");
   const horaInicioInput = $("hora-inicio");
   const incluirHorario = $("incluir-horario");
   const secaoResultado = $("secao-resultado");
@@ -40,7 +34,6 @@
   let tempoGravadoMs = 0;
   let inicioTrecho = null;
   let pausas = 0;
-  let relogio = null;
   let wakeLock = null;
   let pendente = null;
 
@@ -197,16 +190,6 @@
     return tempoGravadoMs + (inicioTrecho ? Date.now() - inicioTrecho : 0);
   }
 
-  function atualizarStatus() {
-    statusTempo.textContent = formatarTempo(tempoAtual());
-    statusTamanho.textContent = gravador && gravador.bytes > 0 ? formatarTamanho(gravador.bytes) : "";
-  }
-
-  function definirEstadoStatus(estado, texto) {
-    status.dataset.estado = estado;
-    statusTexto.textContent = texto;
-  }
-
   function persistirSessao() {
     if (!sessao) {
       return;
@@ -222,7 +205,6 @@
     secaoInicio.hidden = false;
     secaoForm.hidden = true;
     secaoResultado.hidden = true;
-    status.hidden = true;
     cardRecuperar.hidden = !pendente;
   }
 
@@ -231,7 +213,6 @@
     secaoForm.hidden = false;
     secaoResultado.hidden = true;
     acoesGravando.hidden = false;
-    status.hidden = false;
     cardRecuperar.hidden = true;
   }
 
@@ -267,10 +248,6 @@
     secaoForm.hidden = true;
     secaoResultado.hidden = true;
     cardRecuperar.hidden = true;
-    definirEstadoStatus("salvando", "Abrindo câmera…");
-    statusTempo.textContent = "";
-    statusTamanho.textContent = "";
-    status.hidden = false;
 
     const agora = new Date();
     const iniciadoEm = agora.getTime();
@@ -327,10 +304,7 @@
     tempoGravadoMs = 0;
     pausas = 0;
     inicioTrecho = Date.now();
-    definirEstadoStatus("gravando", "Gravando");
     mostrarTelaGravando();
-    atualizarStatus();
-    relogio = setInterval(atualizarStatus, 500);
     pedirWakeLock();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -356,7 +330,6 @@
         tempoGravadoMs += Date.now() - inicioTrecho;
         inicioTrecho = null;
         pausas += 1;
-        definirEstadoStatus("pausado", "Pausado");
         persistirSessao();
       }
       return;
@@ -365,7 +338,6 @@
     if (gravador.estado === "pausado") {
       if (gravador.retomar()) {
         inicioTrecho = Date.now();
-        definirEstadoStatus("gravando", "Gravando");
         pedirWakeLock();
         persistirSessao();
       } else {
@@ -397,9 +369,7 @@
       inicioTrecho = null;
     }
 
-    clearInterval(relogio);
     liberarWakeLock();
-    definirEstadoStatus("salvando", "Salvando vídeo…");
     acoesGravando.hidden = true;
 
     let video;
@@ -428,7 +398,6 @@
     await EntregaArmazenamento.salvarSessao(sessao).catch(() => {});
 
     finalizando = false;
-    status.hidden = true;
     mostrarTelaResultado(sessao, video, motivo);
   }
 
@@ -438,7 +407,6 @@
     }
 
     finalizando = true;
-    clearInterval(relogio);
     liberarWakeLock();
     gps.parar();
 
