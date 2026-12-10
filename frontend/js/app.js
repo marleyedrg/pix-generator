@@ -5,7 +5,7 @@ const RESULT_KEY = "pix-generator-result";
 const RECENT_AMOUNTS_KEY = "pix-generator-recent-amounts";
 const STATE_CACHE_KEY = "pix-generator-state";
 const SAVED_FIELDS = ["key"];
-const MAX_RECENT_AMOUNTS = 8;
+const MAX_RECENT_AMOUNTS = 4;
 
 let detectedState = "";
 try {
@@ -125,7 +125,7 @@ function saveRecentAmount(raw) {
 }
 
 function renderRecentAmounts() {
-  const amounts = getRecentAmounts();
+  const amounts = getRecentAmounts().slice(0, MAX_RECENT_AMOUNTS);
 
   recentAmountsList.innerHTML = "";
   recentAmountsSection.hidden = amounts.length === 0;
