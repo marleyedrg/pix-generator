@@ -123,8 +123,6 @@
   function montarTexto(s) {
     const d = s.dados || {};
     const linhas = [
-      "*ENTREGA REGISTRADA*",
-      "",
       `*Produto:* ${d.produto || "-"}`,
       `*Quantidade:* ${d.quantidade || "-"}`,
       `*Recebido por:* ${d.recebedor || "-"}`,
