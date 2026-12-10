@@ -682,6 +682,19 @@ a.btn {
   flex-direction: column;
 }
 
+.link-voltar {
+  align-self: flex-start;
+  margin-bottom: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.link-voltar:hover {
+  color: var(--color-text);
+  text-decoration: underline;
+}
+
 .entrega-inicio {
   flex: 1;
   display: flex;

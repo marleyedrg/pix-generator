@@ -1,4 +1,4 @@
-const CACHE_NAME = "pix-generator-pwa-v11";
+const CACHE_NAME = "pix-generator-pwa-v12";
 
 const ASSETS_TO_CACHE = [
   "./",
