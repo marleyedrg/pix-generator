@@ -1,9 +1,8 @@
 // Gravador da entrega: câmera traseira + microfone em .mp4.
-// Cada pedaço que o navegador entrega é salvo no IndexedDB assim que chega.
-// Atenção: nos testes, o Chrome só entrega o .mp4 inteiro ao parar a gravação
-// (o timeslice é ignorado para mp4). Então, se a aba morrer no meio, o que se
-// recupera são os dados da entrega, não o vídeo. Com webm os pedaços chegam a
-// cada segundo, mas o WhatsApp não aceita webm.
+// Sem timeslice no start(): passar timeslice faz o Chrome gerar MP4 fragmentado
+// (fMP4), que o WhatsApp costuma cortar para poucos segundos ao compartilhar.
+// Sem timeslice, o navegador entrega um único .mp4 completo com a duração real
+// no cabeçalho (moov) ao parar a gravação, e o resultado é salvo no IndexedDB.
 (function () {
   const DB_NOME = "entrega-gravacoes";
   const DB_VERSAO = 1;
@@ -176,7 +175,7 @@
         }
       };
 
-      this.recorder.start(1000);
+      this.recorder.start();
       this.estado = "gravando";
     }
 
