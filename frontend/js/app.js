@@ -137,7 +137,6 @@ function renderRecentAmounts() {
     button.textContent = `R$ ${value}`;
     button.addEventListener("click", () => {
       form.amount.value = value;
-      form.amount.focus();
     });
 
     recentAmountsList.appendChild(button);
