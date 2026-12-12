@@ -136,7 +136,12 @@
           height: { ideal: 720 },
           frameRate: { ideal: 30 },
         },
-        audio: { echoCancellation: true, noiseSuppression: true },
+        audio: {
+          echoCancellation: false,
+          noiseSuppression: false,
+          autoGainControl: false,
+          sampleRate: { ideal: 48000 },
+        },
       });
 
       this.stream.getTracks().forEach((track) => {
@@ -150,7 +155,7 @@
       this.recorder = new MediaRecorder(this.stream, {
         mimeType: this.mime,
         videoBitsPerSecond: 1000000,
-        audioBitsPerSecond: 96000,
+        audioBitsPerSecond: 128000,
       });
 
       this.recorder.ondataavailable = (evento) => {

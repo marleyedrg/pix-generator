@@ -36,8 +36,8 @@ try {
 
     new QRCode(qrContainer, {
       text: payload,
-      width: 320,
-      height: 320,
+      width: 512,
+      height: 512,
       colorDark: "#000000",
       colorLight: "#ffffff",
       correctLevel: QRCode.CorrectLevel.M,
