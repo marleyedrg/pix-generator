@@ -21,9 +21,9 @@
 
 html,
 body {
-  height: 100vh;
-  height: 100dvh;
-  overflow: hidden;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 body {
@@ -35,17 +35,17 @@ body {
   display: flex;
   justify-content: center;
   padding: clamp(6px, 1.4dvh, 12px) 10px;
+  padding-bottom: calc(clamp(6px, 1.4dvh, 12px) + env(safe-area-inset-bottom, 0px));
 }
 
 .pix-screen {
   position: relative;
   width: 100%;
   max-width: 440px;
-  height: 100%;
+  min-height: calc(100dvh - 24px - env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
   gap: clamp(6px, 1.2dvh, 10px);
-  overflow: hidden;
 }
 
 /* Cabeçalho compacto */
@@ -112,11 +112,12 @@ body {
 
 .amount-value {
   position: relative;
-  font-size: clamp(1.75rem, 4.4dvh, 2.45rem);
+  font-size: clamp(2.8rem, 11.5vw, 4.5rem);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
-  line-height: 1.05;
+  line-height: 1;
+  white-space: nowrap;
   color: #fffdf7;
   text-shadow:
     0 0 12px rgba(255, 224, 125, 0.6),
@@ -159,7 +160,7 @@ body {
 /* Palco do QR Code: cresce para ocupar o máximo de espaço possível */
 .qr-stage {
   flex: 1;
-  min-height: 0;
+  min-height: 180px;
   width: 100%;
   display: flex;
   align-items: center;
@@ -171,7 +172,6 @@ body {
   position: relative;
   width: min(88vw, 48dvh);
   aspect-ratio: 1 / 1;
-  padding: clamp(5px, 1.4%, 8px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -207,26 +207,6 @@ body {
   object-fit: contain;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
-}
-
-/* Cantoneiras douradas */
-.qr-wrapper::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 20px;
-  background:
-    linear-gradient(to right, var(--gold-main) 28px, transparent 28px) top left,
-    linear-gradient(to bottom, var(--gold-main) 28px, transparent 28px) top left,
-    linear-gradient(to left, var(--gold-main) 28px, transparent 28px) top right,
-    linear-gradient(to bottom, var(--gold-main) 28px, transparent 28px) top right,
-    linear-gradient(to right, var(--gold-main) 28px, transparent 28px) bottom left,
-    linear-gradient(to top, var(--gold-main) 28px, transparent 28px) bottom left,
-    linear-gradient(to left, var(--gold-main) 28px, transparent 28px) bottom right,
-    linear-gradient(to top, var(--gold-main) 28px, transparent 28px) bottom right;
-  background-repeat: no-repeat;
-  background-size: 30px 3px, 3px 30px;
-  pointer-events: none;
 }
 
 /* Balão "Escaneie o QR Code" compacto */
@@ -314,7 +294,7 @@ body {
 /* Botões lado a lado para economizar altura vertical */
 .actions {
   display: grid;
-  grid-template-columns: 1.35fr 1fr;
+  grid-template-columns: 1fr;
   gap: 8px;
   flex-shrink: 0;
 }
@@ -348,16 +328,6 @@ body {
 
 .btn-primary:hover {
   filter: brightness(1.05);
-}
-
-.btn-secondary {
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--text-main);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-}
-
-.btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.1);
 }
 
 /* Toast flutuante para não alterar a altura da tela */
