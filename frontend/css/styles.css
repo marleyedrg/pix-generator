@@ -5,20 +5,21 @@
 }
 
 :root {
-  --color-bg: #051530;
-  --color-surface: rgba(14, 42, 82, 0.78);
-  --color-surface-solid: #0e2a52;
-  --color-surface-hover: #16477e;
-  --color-border: rgba(158, 197, 232, 0.22);
-  --color-text: #f8fafc;
-  --color-text-muted: #94b8db;
-  --color-primary: #ffd54f;
-  --color-primary-hover: #ffe07d;
-  --color-primary-glow: rgba(255, 213, 79, 0.22);
-  --color-secondary: #1e4b85;
-  --color-secondary-hover: #285fa3;
-  --color-error: #ff8d65;
-  --color-success: #5fb2ff;
+  --color-bg: #071326;
+  --color-surface: rgba(17, 36, 66, 0.82);
+  --color-surface-solid: #112442;
+  --color-surface-hover: #1A355E;
+  --color-border: rgba(155, 178, 207, 0.20);
+  --color-text: #F5F7FA;
+  --color-text-muted: #9BB2CF;
+  --color-primary: #F4B731;
+  --color-primary-hover: #FFCA52;
+  --color-primary-glow: rgba(244, 183, 49, 0.24);
+  --color-on-primary: #071326;
+  --color-secondary: #1A355E;
+  --color-secondary-hover: #24477D;
+  --color-error: #F87171;
+  --color-success: #4ADE80;
   --radius: 16px;
   --radius-sm: 10px;
   --shadow: 0 18px 40px rgba(2, 10, 26, 0.45);
@@ -29,7 +30,7 @@ body {
   font-family: var(--font);
   background: var(--color-bg);
   background-image:
-    radial-gradient(ellipse at 20% 0%, rgba(255, 213, 79, 0.16) 0%, transparent 50%),
+    radial-gradient(ellipse at 20% 0%, rgba(244, 183, 49, 0.16) 0%, transparent 50%),
     radial-gradient(ellipse at 80% 100%, rgba(47, 129, 214, 0.16) 0%, transparent 50%);
   color: var(--color-text);
   min-height: 100vh;
@@ -104,8 +105,8 @@ body {
   justify-content: center;
   width: 56px;
   height: 56px;
-  background: rgba(255, 213, 79, 0.16);
-  border: 1px solid rgba(255, 213, 79, 0.35);
+  background: rgba(244, 183, 49, 0.16);
+  border: 1px solid rgba(244, 183, 49, 0.35);
   border-radius: var(--radius);
   color: var(--color-primary);
   margin-bottom: 1rem;
@@ -188,7 +189,7 @@ input,
 textarea {
   width: 100%;
   padding: 0.75rem 0.95rem;
-  background: rgba(5, 21, 48, 0.75);
+  background: rgba(7, 19, 38, 0.75);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   color: var(--color-text);
@@ -266,7 +267,7 @@ textarea.invalid {
 }
  
 .recent-amounts__btn:hover {
-  background: rgba(255, 213, 79, 0.16);
+  background: rgba(244, 183, 49, 0.16);
   border-color: var(--color-primary);
   color: var(--color-primary);
 }
@@ -295,7 +296,7 @@ textarea.invalid {
 
 .btn--primary {
   background: var(--color-primary);
-  color: #07203d;
+  color: var(--color-on-primary);
 }
  
 .btn--primary:hover {
@@ -378,7 +379,7 @@ textarea.invalid {
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.03em;
-  color: #051530;
+  color: var(--color-bg);
   background: #ffffff;
   padding: 0.45rem 1.4rem;
   border-radius: 16px;
@@ -398,7 +399,7 @@ textarea.invalid {
   border: 3px solid var(--color-primary);
   border-radius: 20px;
   box-shadow:
-    0 0 0 6px rgba(255, 213, 79, 0.14),
+    0 0 0 6px rgba(244, 183, 49, 0.14),
     0 20px 44px rgba(2, 10, 26, 0.55);
   margin-bottom: 1.5rem;
 }
@@ -494,7 +495,7 @@ a.btn {
 }
 
 .btn--entrega:hover {
-  background: rgba(255, 213, 79, 0.12);
+  background: rgba(244, 183, 49, 0.12);
 }
 
 .btn--largo {
@@ -518,7 +519,7 @@ a.btn {
 
 .btn[data-confirmando] {
   background: var(--color-error);
-  color: #07203d;
+  color: var(--color-on-primary);
 }
 
 .btn:disabled {
@@ -756,7 +757,7 @@ a.btn {
 
 .opcao-card:has(.switch-input:checked) {
   border-color: var(--color-primary);
-  background: rgba(250, 204, 21, 0.06);
+  background: rgba(244, 183, 49, 0.06);
 }
 
 .opcao-card .gps {
@@ -837,7 +838,7 @@ a.btn {
 
 .switch-input:checked + .switch-track::after {
   transform: translateX(1.1rem);
-  background: #061b3f;
+  background: var(--color-on-primary);
 }
 
 .switch-input:focus-visible + .switch-track {
@@ -975,7 +976,7 @@ a.btn {
   margin-bottom: 2rem;
   border-radius: 16px;
   background: rgba(14, 42, 82, 0.65);
-  border: 1px solid rgba(255, 213, 79, 0.28);
+  border: 1px solid rgba(244, 183, 49, 0.28);
   box-shadow: 0 12px 32px rgba(2, 10, 26, 0.35);
   text-align: center;
 }
@@ -1187,12 +1188,12 @@ a.btn {
 
 .payment-page .btn--novo-pix {
   background: rgba(14, 42, 82, 0.55);
-  border: 1px solid rgba(255, 213, 79, 0.32);
+  border: 1px solid rgba(244, 183, 49, 0.32);
   color: var(--color-primary);
 }
 
 .payment-page .btn--novo-pix:hover {
-  background: rgba(255, 213, 79, 0.1);
+  background: rgba(244, 183, 49, 0.1);
 }
 
 .entrega-inicio {

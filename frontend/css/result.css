@@ -1,13 +1,14 @@
 :root {
-  --bg-dark: #09111d;
-  --card-bg: rgba(20, 31, 46, 0.68);
-  --card-border: rgba(255, 255, 255, 0.12);
-  --gold-light: #ffe07d;
-  --gold-main: #f4b731;
-  --gold-dark: #e59a1a;
-  --pix-teal: #32bcad;
-  --text-main: #f5f7fa;
-  --text-muted: #9aa7b8;
+  --bg-dark: #071326;
+  --card-bg: rgba(17, 36, 66, 0.82);
+  --card-border: rgba(155, 178, 207, 0.20);
+  --gold-light: #FFCA52;
+  --gold-main: #F4B731;
+  --gold-dark: #D99B1C;
+  --text-main: #F5F7FA;
+  --text-muted: #9BB2CF;
+  --on-gold: #071326;
+  --color-success: #4ADE80;
   --pill-cream: #f8eed4;
 }
 
@@ -28,9 +29,8 @@ body {
 body {
   background-color: var(--bg-dark);
   background-image:
-    radial-gradient(circle at 20% 20%, rgba(50, 188, 173, 0.2), transparent 45%),
-    radial-gradient(circle at 85% 30%, rgba(244, 183, 49, 0.16), transparent 45%),
-    radial-gradient(circle at 50% 95%, rgba(50, 188, 173, 0.12), transparent 45%);
+    radial-gradient(ellipse at 20% 0%, rgba(244, 183, 49, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(26, 53, 94, 0.45) 0%, transparent 55%);
   color: var(--text-main);
   display: flex;
   justify-content: center;
@@ -194,7 +194,7 @@ body {
   align-items: center;
   justify-content: center;
   box-shadow:
-    0 0 28px rgba(50, 188, 173, 0.16),
+    0 0 28px rgba(244, 183, 49, 0.16),
     0 12px 28px rgba(0, 0, 0, 0.35);
 }
 
@@ -342,7 +342,7 @@ body {
 
 .btn-primary {
   background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
-  color: #141a24;
+  color: var(--on-gold);
   box-shadow: 0 8px 20px rgba(244, 183, 49, 0.25);
 }
 
@@ -368,13 +368,13 @@ body {
   transform: translateX(-50%);
   padding: 6px 14px;
   border-radius: 999px;
-  background: rgba(15, 28, 42, 0.94);
-  border: 1px solid rgba(50, 188, 173, 0.45);
+  background: rgba(7, 19, 38, 0.94);
+  border: 1px solid rgba(74, 222, 128, 0.45);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
   text-align: center;
   font-size: 0.84rem;
   font-weight: 600;
-  color: var(--pix-teal);
+  color: var(--color-success);
   pointer-events: none;
   z-index: 10;
 }
