@@ -1,22 +1,25 @@
 :root {
-  --bg-dark: #071326;
-  --card-bg: rgba(17, 36, 66, 0.82);
-  --card-border: rgba(155, 178, 207, 0.20);
-  --gold-light: #FFCA52;
-  --gold-main: #F4B731;
-  --gold-dark: #D99B1C;
-  --text-main: #F5F7FA;
-  --text-muted: #9BB2CF;
-  --on-gold: #071326;
-  --color-success: #4ADE80;
-  --pill-cream: #f8eed4;
+  --color-bg: #DDF2FF;
+  --color-surface: #E6FCF5;
+  --color-secondary: #C3FAE8;
+  --color-secondary-hover: #96F2D7;
+  --color-ink: #13293D;
+  --color-text: #13293D;
+  --color-text-muted: #3B5971;
+  --color-primary: #FFD43B;
+  --color-primary-hover: #FFE066;
+  --color-primary-active: #F5B800;
+  --color-success: #16A34A;
+  --color-error: #FF5D73;
+  --ink: #13293D;
+  --shadow-hard: 4px 4px 0 #13293D;
 }
 
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 html,
@@ -27,11 +30,11 @@ body {
 }
 
 body {
-  background-color: var(--bg-dark);
+  background-color: var(--color-bg);
   background-image:
-    radial-gradient(ellipse at 20% 0%, rgba(244, 183, 49, 0.12) 0%, transparent 50%),
-    radial-gradient(ellipse at 80% 100%, rgba(26, 53, 94, 0.45) 0%, transparent 55%);
-  color: var(--text-main);
+    radial-gradient(ellipse at 15% 0%, #C2E7FF 0%, transparent 45%),
+    radial-gradient(ellipse at 85% 100%, #C2E7FF 0%, transparent 45%);
+  color: var(--color-text);
   display: flex;
   justify-content: center;
   padding: clamp(6px, 1.4dvh, 12px) 10px;
@@ -69,15 +72,16 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
-  background: none;
-  border: none;
-  color: var(--text-main);
+  width: 34px;
+  height: 34px;
+  background: var(--color-surface);
+  border: 2px solid var(--color-ink);
+  border-radius: 50%;
+  box-shadow: 2px 2px 0 var(--color-ink);
+  color: var(--color-ink);
   font-size: 1.25rem;
   text-decoration: none;
   cursor: pointer;
-  opacity: 0.85;
 }
 
 .icon-spacer {
@@ -88,73 +92,53 @@ body {
 .pix-card {
   flex: 1;
   min-height: 0;
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
+  background: var(--color-surface);
+  border: 2.5px solid var(--color-ink);
   border-radius: 22px;
   padding: clamp(10px, 1.8dvh, 16px) clamp(10px, 3vw, 14px) clamp(10px, 1.6dvh, 14px);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  box-shadow: 5px 5px 0 var(--color-ink);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: clamp(6px, 1.2dvh, 10px);
 }
 
-/* Valor com brilho dourado */
+/* Valor em destaque cartoon */
 .amount-label {
   font-size: clamp(0.64rem, 1.3dvh, 0.72rem);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--color-text-muted);
   flex-shrink: 0;
 }
 
 .amount-value {
   position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
   font-size: clamp(2.8rem, 11.5vw, 4.5rem);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
   line-height: 1;
   white-space: nowrap;
-  color: #fffdf7;
-  text-shadow:
-    0 0 12px rgba(255, 224, 125, 0.6),
-    0 0 28px rgba(244, 183, 49, 0.38),
-    0 0 48px rgba(244, 183, 49, 0.18);
-  animation: amountGlow 3.2s ease-in-out infinite alternate;
+  color: var(--color-ink);
   flex-shrink: 0;
 }
 
-.amount-value::before {
-  content: "";
-  position: absolute;
-  inset: -8px -22px;
-  background: radial-gradient(ellipse at center, rgba(244, 183, 49, 0.24), transparent 70%);
-  filter: blur(8px);
-  z-index: -1;
-  pointer-events: none;
-}
-
 .amount-value span:first-child {
-  color: var(--gold-light);
-  margin-right: 4px;
-}
-
-@keyframes amountGlow {
-  from {
-    text-shadow:
-      0 0 10px rgba(255, 224, 125, 0.5),
-      0 0 24px rgba(244, 183, 49, 0.32),
-      0 0 42px rgba(244, 183, 49, 0.14);
-  }
-  to {
-    text-shadow:
-      0 0 16px rgba(255, 224, 125, 0.8),
-      0 0 34px rgba(244, 183, 49, 0.52),
-      0 0 56px rgba(244, 183, 49, 0.25);
-  }
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.5em;
+  font-weight: 700;
+  color: var(--color-ink);
+  background: var(--color-primary);
+  border: 2px solid var(--color-ink);
+  border-radius: 10px;
+  padding: 2px 8px;
+  line-height: 1.1;
 }
 
 /* Palco do QR Code: cresce para ocupar o máximo de espaço possível */
@@ -185,17 +169,16 @@ body {
 }
 
 .qr-box {
-  background: #ffffff;
+  background: #FFFFFF;
   width: 100%;
   height: 100%;
   padding: clamp(6px, 2.6%, 12px);
+  border: 2.5px solid var(--color-ink);
   border-radius: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow:
-    0 0 28px rgba(244, 183, 49, 0.16),
-    0 12px 28px rgba(0, 0, 0, 0.35);
+  box-shadow: 4px 4px 0 var(--color-ink);
 }
 
 .qr-box img,
@@ -215,11 +198,12 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: var(--pill-cream);
-  color: #1a2230;
+  background: var(--color-secondary);
+  color: var(--color-ink);
   font-size: clamp(0.74rem, 1.5dvh, 0.82rem);
   font-weight: 600;
   padding: clamp(5px, 0.9dvh, 7px) 14px;
+  border: 2px solid var(--color-ink);
   border-radius: 999px;
   flex-shrink: 0;
 }
@@ -227,12 +211,14 @@ body {
 .scan-tip::before {
   content: "";
   position: absolute;
-  top: -4px;
+  top: -6px;
   left: 50%;
   transform: translateX(-50%) rotate(45deg);
   width: 8px;
   height: 8px;
-  background: var(--pill-cream);
+  background: var(--color-secondary);
+  border-top: 2px solid var(--color-ink);
+  border-left: 2px solid var(--color-ink);
 }
 
 /* Seção de Referência ultra-compacta para sobrar espaço pro QR */
@@ -246,7 +232,7 @@ body {
 
 .reference-box {
   width: 100%;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1.5px dashed rgba(19, 41, 61, 0.16);
   padding: clamp(6px, 1dvh, 10px) 4px 0;
   display: flex;
   align-items: center;
@@ -261,8 +247,9 @@ body {
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.07);
-  color: var(--text-muted);
+  background: var(--color-secondary);
+  border: 1.5px solid var(--color-ink);
+  color: var(--color-ink);
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -279,13 +266,13 @@ body {
 }
 
 .ref-label {
-  color: var(--text-muted);
+  color: var(--color-text-muted);
   flex-shrink: 0;
 }
 
 .ref-value {
   font-weight: 600;
-  color: var(--text-main);
+  color: var(--color-text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -306,28 +293,34 @@ body {
   font-size: clamp(0.86rem, 1.8dvh, 0.96rem);
   font-weight: 600;
   cursor: pointer;
-  border: none;
+  border: 2.5px solid var(--color-ink);
+  box-shadow: 4px 4px 0 var(--color-ink);
+  color: var(--color-ink);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
   text-decoration: none;
   white-space: nowrap;
-  transition: transform 0.15s ease, filter 0.15s ease, background 0.15s ease;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
 }
 
 .btn:active {
-  transform: scale(0.98);
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--color-ink);
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
-  color: var(--on-gold);
-  box-shadow: 0 8px 20px rgba(244, 183, 49, 0.25);
+  background: var(--color-primary);
+  color: var(--color-ink);
 }
 
 .btn-primary:hover {
-  filter: brightness(1.05);
+  background: var(--color-primary-hover);
+}
+
+.btn-primary:active {
+  background: var(--color-primary-active);
 }
 
 /* Toast flutuante para não alterar a altura da tela */
@@ -338,13 +331,13 @@ body {
   transform: translateX(-50%);
   padding: 6px 14px;
   border-radius: 999px;
-  background: rgba(7, 19, 38, 0.94);
-  border: 1px solid rgba(74, 222, 128, 0.45);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  background: var(--color-ink);
+  border: 2px solid var(--color-primary);
+  box-shadow: 3px 3px 0 var(--color-primary);
   text-align: center;
   font-size: 0.84rem;
   font-weight: 600;
-  color: var(--color-success);
+  color: var(--color-primary);
   pointer-events: none;
   z-index: 10;
 }
