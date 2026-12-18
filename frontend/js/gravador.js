@@ -132,8 +132,8 @@
       this.stream = await navigator.mediaDevices.getUserMedia({
         video: {
           facingMode: { ideal: "environment" },
-          width: { ideal: 1280 },
-          height: { ideal: 720 },
+          width: { ideal: 848 },
+          height: { ideal: 480 },
           frameRate: { ideal: 30 },
         },
         audio: {
@@ -154,7 +154,8 @@
 
       this.recorder = new MediaRecorder(this.stream, {
         mimeType: this.mime,
-        videoBitsPerSecond: 1000000,
+        videoBitsPerSecond: 600000,
+        videoBitrateMode: "variable",
         audioBitsPerSecond: 128000,
       });
 
