@@ -20,8 +20,8 @@
   --color-success: #16A34A;
   --color-error: #FF5D73;
   --ink: #13293D;
-  --shadow-hard: 4px 4px 0 #13293D;
-  --shadow: 5px 5px 0 #13293D;
+  --shadow-hard: none;
+  --shadow: none;
   --radius: 22px;
   --radius-sm: 14px;
   --font: system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -109,7 +109,6 @@ body {
   background: var(--color-secondary);
   border: 2.5px solid var(--color-ink);
   border-radius: var(--radius);
-  box-shadow: var(--shadow-hard);
   color: var(--color-ink);
   margin-bottom: 1rem;
 }
@@ -148,7 +147,6 @@ body {
   border: 2.5px solid var(--color-ink);
   border-radius: var(--radius);
   padding: 1.75rem;
-  box-shadow: var(--shadow);
 }
 
 .card h2 {
@@ -253,7 +251,6 @@ textarea.invalid {
   background: var(--color-secondary);
   border: 2px solid var(--color-ink);
   border-radius: var(--radius-sm);
-  box-shadow: 3px 3px 0 var(--color-ink);
   color: var(--color-ink);
   font-family: inherit;
   font-size: 0.78rem;
@@ -264,16 +261,11 @@ textarea.invalid {
   overflow: hidden;
   text-overflow: ellipsis;
   cursor: pointer;
-  transition: background 0.15s, transform 0.1s, box-shadow 0.1s;
+  transition: background 0.15s;
 }
  
 .recent-amounts__btn:hover {
   background: var(--color-secondary-hover);
-}
-
-.recent-amounts__btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--color-ink);
 }
 
 .actions {
@@ -287,25 +279,18 @@ textarea.invalid {
   padding: 0.7rem 1.25rem;
   border: 2px solid var(--color-ink);
   border-radius: var(--radius-sm);
-  box-shadow: 3px 3px 0 var(--color-ink);
   font-family: inherit;
   font-size: 0.9rem;
   font-weight: 600;
   color: var(--color-ink);
   cursor: pointer;
-  transition: background 0.15s, transform 0.1s, box-shadow 0.1s;
-}
-
-.btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 var(--color-ink);
+  transition: background 0.15s;
 }
 
 .btn--primary {
   background: var(--color-primary);
   color: var(--color-on-primary);
   border: 2.5px solid var(--color-ink);
-  box-shadow: 4px 4px 0 var(--color-ink);
 }
  
 .btn--primary:hover {
@@ -314,15 +299,12 @@ textarea.invalid {
 
 .btn--primary:active {
   background: var(--color-primary-active);
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 var(--color-ink);
 }
  
 .btn--secondary {
   background: var(--color-secondary);
   color: var(--color-ink);
   border: 2px solid var(--color-ink);
-  box-shadow: 3px 3px 0 var(--color-ink);
 }
  
 .btn--secondary:hover {
@@ -357,7 +339,6 @@ textarea.invalid {
   background: var(--color-input-bg);
   border: 2.5px solid var(--color-ink);
   border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-hard);
 }
 
 .result__qr img,
@@ -399,7 +380,6 @@ a.btn {
   background: var(--color-surface);
   color: var(--color-ink);
   border: 2.5px dashed var(--color-ink);
-  box-shadow: 3px 3px 0 var(--color-ink);
 }
 
 .btn--entrega:hover {
@@ -419,16 +399,10 @@ a.btn {
   background: #FFFFFF;
   color: var(--color-error);
   border: 2px solid var(--color-error);
-  box-shadow: 3px 3px 0 var(--color-error);
 }
 
 .btn--perigo:hover {
   background: #FFE3E8;
-}
-
-.btn--perigo:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--color-error);
 }
 
 .btn[data-confirmando] {
@@ -527,7 +501,6 @@ a.btn {
   background: var(--color-ink);
   color: #FFFFFF;
   font-weight: 600;
-  box-shadow: var(--shadow);
 }
 
 .status-gravacao[data-estado="pausado"],
@@ -784,7 +757,6 @@ a.btn {
   font-size: 1.05rem;
   font-weight: 700;
   letter-spacing: 0.01em;
-  box-shadow: 4px 4px 0 var(--color-ink);
 }
 
 .btn--limpar {
