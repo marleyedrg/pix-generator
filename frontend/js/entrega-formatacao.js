@@ -76,7 +76,7 @@
     const linhas = [];
 
     if (d.recebedor) {
-      linhas.push(`Quem vai receber: ${d.recebedor}`);
+      linhas.push(`${d.recebedor} recebeu aqui no local.`);
     }
 
     if (s.incluirHorario) {
