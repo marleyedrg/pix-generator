@@ -21,6 +21,7 @@
   margin: 0;
   padding: 0;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html,
@@ -335,4 +336,61 @@ body {
   color: var(--color-primary);
   pointer-events: none;
   z-index: 10;
+}
+
+/* Feedback de toque: pressão + brilho + ripple */
+.btn,
+.icon-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.tap-pressed {
+  animation: tap-press 0.22s cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+@keyframes tap-press {
+  0% {
+    transform: scale(1);
+    filter: brightness(1);
+    box-shadow: 0 0 0 0 rgba(0, 135, 68, 0);
+  }
+  35% {
+    transform: scale(0.96);
+    filter: brightness(1.08);
+    box-shadow: 0 0 0 3px rgba(0, 135, 68, 0.22), 0 0 12px rgba(0, 135, 68, 0.18);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+    box-shadow: 0 0 0 0 rgba(0, 135, 68, 0);
+  }
+}
+
+.tap-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: currentColor;
+  pointer-events: none;
+  transform: scale(0);
+  opacity: 0.28;
+  animation: tap-ripple 0.5s cubic-bezier(0.2, 0, 0.2, 1) forwards;
+}
+
+@keyframes tap-ripple {
+  from {
+    transform: scale(0);
+    opacity: 0.28;
+  }
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tap-pressed,
+  .tap-ripple {
+    animation: none;
+  }
 }
