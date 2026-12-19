@@ -13,10 +13,10 @@
   --color-ink: #13293D;
   --color-text: #13293D;
   --color-text-muted: #3B5971;
-  --color-primary: #FFD43B;
-  --color-primary-hover: #FFE066;
-  --color-primary-active: #F5B800;
-  --color-on-primary: #13293D;
+  --color-primary: #008744;
+  --color-primary-hover: #007038;
+  --color-primary-active: #005C2E;
+  --color-on-primary: #FFFFFF;
   --color-success: #16A34A;
   --color-error: #FF5D73;
   --ink: #13293D;
@@ -532,8 +532,8 @@ a.btn {
 
 .status-gravacao[data-estado="pausado"],
 .status-gravacao[data-estado="salvando"] {
-  background: #FFD43B;
-  color: var(--color-ink);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
 }
 
 .status-gravacao__ponto {
@@ -676,7 +676,7 @@ a.btn {
 
 .opcao-card:has(.switch-input:checked) {
   border-color: var(--color-ink);
-  background: #FFF9DB;
+  background: #D3F9D8;
 }
 
 .opcao-card .gps {

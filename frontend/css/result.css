@@ -6,9 +6,10 @@
   --color-ink: #13293D;
   --color-text: #13293D;
   --color-text-muted: #3B5971;
-  --color-primary: #FFD43B;
-  --color-primary-hover: #FFE066;
-  --color-primary-active: #F5B800;
+  --color-primary: #008744;
+  --color-primary-hover: #007038;
+  --color-primary-active: #005C2E;
+  --color-on-primary: #FFFFFF;
   --color-success: #16A34A;
   --color-error: #FF5D73;
   --ink: #13293D;
@@ -132,7 +133,7 @@ body {
   justify-content: center;
   font-size: 0.5em;
   font-weight: 700;
-  color: var(--color-ink);
+  color: var(--color-on-primary);
   background: var(--color-primary);
   border: 2px solid var(--color-ink);
   border-radius: 10px;
@@ -311,7 +312,7 @@ body {
 
 .btn-primary {
   background: var(--color-primary);
-  color: var(--color-ink);
+  color: var(--color-on-primary);
 }
 
 .btn-primary:hover {
